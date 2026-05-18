@@ -7,9 +7,6 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 ---
 
-## It's importnat to have these siftware installed
-
-- Install [VS Code](https://code.visualstudio.com) (for writing Phenoscript), [Docker](https://www.docker.com/products/docker-desktop/) (to run the necessary software), and [Protégé](https://protege.stanford.edu) (ontology editor). All of them are free.
 
 ## Schedule
 
@@ -27,11 +24,11 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 ### Day 2 — Wednesday, May 20
 
 - 09:00–09:20 **Recap, breakout rooms, Q&A** *(Giulio)*
-- 09:20–10:00 **[Lecture: Advanced Phenoscript](Day-2-Advanced)** *(Giulio)*
+- 09:20–10:00 **[Lecture: Advanced Phenoscript]()** *(Giulio)*
 - 10:00–10:10 Break
-- 10:10–11:00 **[Describing Your Species — Exercises](Day-2-Exercises)** *(Giulio, Sergei)*
+- 10:10–11:00 **[Describing Your Species — Exercises]()** *(Giulio, Sergei)*
 - 11:00–11:10 Break
-- 11:10–12:00 **[Describing Your Species — Q&A](Day-2-QA)** *(Giulio, Sergei, Jennifer)*
+- 11:10–12:00 **[Describing Your Species — Q&A]()** *(Giulio, Sergei, Jennifer)*
     
 
 ### Day 3 — Thursday, May 21
@@ -39,16 +36,12 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 - 09:00–09:30 **[Lecture: Querying Descriptions & Repository](Day-3-Querying)** *(Sergei)*
 - 09:30–10:00 **Recap, breakout rooms, Q&A** *(Giulio, Sergei, Jennifer)*
 - 10:00–10:10 Break
-- 10:10–11:00 **[Finalizing Descriptions & Querying](Day-3-Finalize)** *(Giulio, Sergei)*
+- 10:10–11:00 **[Finalizing Descriptions & Querying]()** *(Giulio, Sergei)*
 - 11:00–11:10 Break
-- 11:10–11:30 **[Testing the Repository](Day-3-Repo)** *(Sergei)*
+- 11:10–11:30 **[Testing the Repository]()** *(Sergei)*
 - 11:30–12:00 **Final Q&A** *(Giulio, Sergei, Jennifer)*
 
----
 
-## Quick Links
 
-- [Installation Guide](Installation-Guide)
-- [Homework Assignments](Homework)
-- [Resources and References](Resources)
+
 
