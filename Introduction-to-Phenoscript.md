@@ -223,11 +223,9 @@ OTU = {
 - To insert template snippets for existing species, start typing `tmp` and select **Tmp: Described species**. For new species not yet in GBIF, use **Tmp: New species** (requires a ZooBank ID and a GBIF ID for the parent genus).
 - The keyword `this` in `this >> pato-red` refers to the first class listed under `.is_a` — in the example above, `uberon-male_organism`. Because morphological traits always belong to a specific organism individual, `this` acts as a convenient shorthand so you do not need to repeat the full node name on every line.
 
-**Example:**
+**YAML block for a new species:**
 
 ```py
-# YAML block for new species
-
 #>>>YAML new_species
 new_species:
     .id: genus_species

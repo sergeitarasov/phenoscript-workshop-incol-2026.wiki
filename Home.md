@@ -18,8 +18,10 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 - 09:20–10:20 **Lecture: Introduction to Insect Ontologies** *(Jennifer)*
 - 10:20–10:30 **Break**
 - 10:30–11:00 **Lecture: Intro to Phenoscript** *(Sergei)*
+    - [Installation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/install)
+    - [Phenoscript Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Introduction-to-Phenoscript)
 - 11:00–12:00 **Phenoscript Demo & Hands-on** *(Sergei)*
-    - Homework assignment
+    - **Homework assignment**: Make 5 Phenoscript statements about your species. Check if they are correctly translated into OWL and natural text.
 
 ### Day 2 — Wednesday, May 20
 
