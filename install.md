@@ -1,7 +1,5 @@
 
 
-![Tarasov Lab](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/icons/tarasov-lab.png)
-
 # Installing and Setting Up Phenoscript
 
 This page guides you through installing the Phenoscript VS Code extension, setting up your first project, and configuring a few helpful features that make writing descriptions more comfortable.
