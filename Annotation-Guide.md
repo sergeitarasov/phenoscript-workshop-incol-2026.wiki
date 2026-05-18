@@ -124,7 +124,7 @@ We may also state the absence of a structure by saying that an entity does **not
 
 The relative comparison pattern is used to compare the extents of two qualities, *i.e.* if one is **larger than** or **smaller than** another. For this, we use the properties `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
 
-<code class="language-python">'E1' >> 'Q1' |>| 'E2' >> 'Q2'</code> (larger than) or <code class="language-python">'E1' >> 'Q1' |>| 'E2' >> 'Q2'</code> (smaller than)
+`'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (larger than) or <code class="language-python">'E1' >> 'Q1' |>| 'E2' >> 'Q2'</code> (smaller than)
 
 The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, and then filling the different elements with the relevant entities and qualities. 
 For example, to say that the length of the protibia is larger than the length of the protarsus (=the protibia is longer than the protarsus):
