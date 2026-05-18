@@ -3,15 +3,102 @@
 
 ## Introduction
 
-This guide explains how to write phenotypic statements in Phenoscript: 
+This guide explains the best practice to write phenotypic statements in Phenoscript. It provides explanation of main character patterns and how to use positional and anatomical terminology in the most proper and consistent way.
 
-1) how to use positional and anatomical terms properly and consistently; 
+Descriptions involve three major objects:
 
-2) what are the most common statement patterns and how to code them.
+- entity: something that exists and can be referred to as a distinct thing. In Phenoscipt we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
+
+- quality: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter). 
+
+- property: defines relationships between an entity and a quality or another entity (e.g., part of, has characteristic, parallel to).
+
+
+Phenotypic statements are built as triplets connecting an entity to an entity or a quality through a property:
+
+*some entity - some property - some entity/quality*
+
+Triplets can be combined in longer statements:
+
+*some entity - some property - some entity - some entity/quality*
+
+
+In Phenoscript, each object is written with a prefix referring to the ontology from which it comes from:
+
+`aism-protibia`, `bspo-anatomical_line`, `pato-red`
+
+Properties are written by adding a period:
+
+`.ro-adjacent_to`, `.phs-has_element_count`
+
 
 ## Positional terminology
 
-Positional terms must refer to the main insect body axes as described elsewhere, and must be adopted consistently throughout the descriptions. All combinations of positional terms are present in the ontology (*e.g.*, ventro-distal region, dorso-medial margin, etc.).
+Positional terms must refer to the main insect body axes and not the relative axis of each structure. Terminology must be adopted consistently throughout the descriptions.
+
+EXPAND
+
+## Main types of phenotypic statement
+
+### `has_part` and `part_of`
+
+The property `has_part` (alias: \>) is used to state that an **entity** is part of another **entity**.
+The reverse is `part_of` (alias: <).
+
+Examples:
+
+`aism-insect_head > aism-antenna;`
+
+`aism-antenna < aism-insect_head;`
+
+
+We may also want to state that an entity does **not have part** another entity, by negating `has part`. The reverse is also possible.
+
+`aism-insect_head !> aism-antenna;`
+
+`aism-antenna <! aism-insect_head;`
+
+
+### `has_characteristic` and `inheres_in`
+
+`has_characteristic` (alias: \>) is used to state that an **entity** is characterised by some **quality**.
+
+\> has_part
+< part_of
+>> has_characteristic (=bearer of)
+\<< inheres_in
+-> encircles
+<- encircled_by
+|>| increased_in_magnitude_relative_to
+|<| decreased_in_magnitude_relative_to
+
+
+### Presence and absence
+
+The presence or absence of a structure can also be stated by saying that it is `present` or `absent`:
+
+`aism-insect_head > aism-antenna > pato-absent;`
+
+The absence 
+
+## Post-composition
+
+Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures.
+For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
+
+`this > aism-protibia > aism-cuticular_spur;`
+
+Similarly, instead of `aism-abdomen_with_7_sternites` should be rendered as
+
+`this > aism-protibia > aism-cuticular_spur;`
+
+## Body regions and margins
+
+
+
+All combinations of positional terms referred to body regions (`bspo-anatomical_region`) and margins (`bspo-anatomical_margin`) are present in the ontology (*e.g.*, `bspo-ventro-distal_region`, `bspo-dorso-medial_margin`, etc.).
+
+## Anatomical collections -- punctures, setae, etc.
 
 ## Numbering of serial structures
 
@@ -33,7 +120,7 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth:id-1f5b66 >> (a
 aism-cuticular_tooth:id-9e09d9 .bspo-anterior_to aism-cuticular_tooth:id-1f5b66;
 ```
 
-The direction of numbering (what element has `id_1`) will depend on conventions used within each taxon, which should be adopted consistently among authors describing species within that group.
+The order of numbering (what element has `id_1` and so on) will depend on conventions used within each taxon, which should be adopted consistently among authors describing species within that group.
 
 If the series of structures is present in two specular copies on the left and right body sides, it is not necessary to state the presence of both left and right copies. The structure must simply be qualified as `pato-bilaterally_paired`:
 
@@ -41,6 +128,5 @@ If the series of structures is present in two specular copies on the left and ri
 
 ***Note.*** In Coleoptera, elytral striae are also repeated structures with the same developmental origin; however, specific numbered terms are present for them and shall be used instead of serial position ids (*e.g.*, `colao-elytral_stria_1`, `colao-elytral_interstria_2`).
 
-## Body regions and margins
 
-## Anatomical collections -- punctures, setae, etc.
+
