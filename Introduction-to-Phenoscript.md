@@ -4,6 +4,8 @@ Here are all the general rules for writing Phenoscript descriptions.
 
 The comments are indicated by the symbol `#`.
 
+![Demo](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/gif/demo.gif)
+
 ## Aliases:
 
 In semantic descriptions, most edges refer to the object properties, such as `has_part`, `bearer_of`, and their inverses. To improve the readability of Phenoscript descriptions, aliases can be used instead of those long labels. Phenoscript has the following aliases:
