@@ -26,7 +26,7 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> (aism-serial
 
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if tooth 1 is anterior to tooth 2: 
 
-``this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth:id-9e09d9 >> (aism-serial_position_id_1);
+```this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth:id-9e09d9 >> (aism-serial_position_id_1);
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth:id-1f5b66 >> (aism-serial_position_id_2);
 aism-cuticular_tooth:id-9e09d9 .bspo-anterior_to aism-cuticular_tooth:id-1f5b66;
 ```
