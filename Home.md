@@ -14,16 +14,16 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 - 09:00–09:20 **Intro to Workshop** *(Sergei)*
     - Breakout room rooms
     - Q&A
-- 09:20–10:20 **[Intro to Insect Ontologies](Day-1-Ontologies)** *(Jennifer)*
+- 09:20–10:20 **[Lecture: Intro to Insect Ontologies](Day-1-Ontologies)** *(Jennifer)*
 - 10:20–10:30 Break
-- 10:30–11:00 **[Intro to Phenoscript](Day-1-Phenoscript-Intro)** *(Sergei)*
+- 10:30–11:00 **[Lecture: Intro to Phenoscript](Day-1-Phenoscript-Intro)** *(Sergei)*
 - 11:00–12:00 **[Phenoscript Demo & Hands-on](Day-1-Hands-on)** *(Sergei)*
     - Homework assignment
 
 ### Day 2 — Wednesday, May 20
 
 - 09:00–09:20 **Recap, breakout rooms, Q&A** *(Giulio)*
-- 09:20–10:00 **[Advanced Phenoscript](Day-2-Advanced)** *(Giulio)*
+- 09:20–10:00 **[Lecture: Advanced Phenoscript](Day-2-Advanced)** *(Giulio)*
 - 10:00–10:10 Break
 - 10:10–11:00 **[Describing Your Species — Exercises](Day-2-Exercises)** *(Giulio, Sergei)*
 - 11:00–11:10 Break
@@ -32,7 +32,7 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 ### Day 3 — Thursday, May 21
 
-- 09:00–09:30 **[Querying Descriptions & Repository](Day-3-Querying)** *(Sergei)*
+- 09:00–09:30 **[Lecture: Querying Descriptions & Repository](Day-3-Querying)** *(Sergei)*
 - 09:30–10:00 **Recap, breakout rooms, Q&A** *(Giulio, Sergei, Jennifer)*
 - 10:00–10:10 Break
 - 10:10–11:00 **[Finalizing Descriptions & Querying](Day-3-Finalize)** *(Giulio, Sergei)*
