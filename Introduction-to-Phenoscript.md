@@ -4,7 +4,10 @@ Here are all the general rules for writing Phenoscript descriptions.
 
 The comments are indicated by the symbol `#`.
 
-![Demo](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/gif/demo.gif)
+![Demo](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/presentations/gif/demo.gif)
+
+
+https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/presentations/gif/demo.mp4
 
 ## Aliases:
 
