@@ -5,14 +5,15 @@
 
 This guide explains the best practice to write phenotypic statements in Phenoscript. It provides explanation of main character patterns and how to use positional and anatomical terminology in the most proper and consistent way.
 
-Descriptions involve three major objects:
+Descriptions involve three major ontology objects:
 
 - **entity**: something that exists and can be referred to as a distinct thing. In Phenoscipt we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
 
 - **quality**: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter). 
 
-- **property**: defines relationships between an entity and a quality or another entity (e.g., part of, has characteristic, parallel to).
+- **property**: defines relationships between an entity and a quality or another entity (*e.g.*, part of, has characteristic, parallel to).
 
+--------------------------------------------------------------
 
 Phenotypic statements are built as triplets connecting an entity to an entity or a quality through a property:
 
@@ -22,10 +23,12 @@ Triplets can be combined in longer statements:
 
 *some entity - some property - some entity - some property - some entity/quality*
 
+--------------------------------------------------------------
 
-In Phenoscript, each object is written with a prefix referring to the ontology from which it comes from:
+In Phenoscript, each object is written with a prefix referring to the ontology from which it comes from. No worries, the prefix is provided automatically by the snippets in the dropdown menu! For example:
 
 `aism-protibia`, `bspo-anatomical_line`, `pato-red`
+
 
 Properties are written by adding a period:
 
@@ -36,7 +39,14 @@ Finally, each statement must be closed by a semicolon. For example, the statemen
 
 `aism-protibia .ro-has_characteristic pato-red;`
 
+--------------------------------------------------------------
 
+Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu). You will need to use this tag every time you are referring to that individual throughout the description. For example, to state that the protibia is red and has a dorsal margin:
+
+```
+aism-protibia:id-1954fa .ro-has_characteristic pato-red;
+aism-protibia:id-1954fa .bfo-has_part bspo-dorsal_margin;
+```
 
 ## Positional terminology
 
@@ -46,10 +56,10 @@ EXPAND
 
 ## Main types of phenotypic statement
 
-### - `has_part` and `part_of`
+### `has_part` and `part_of`
 
-The property `has_part` (alias: \>) is used to state that an **entity** is part of another **entity**.
-The reverse is `part_of` (alias: <).
+The property `has_part` (alias: **\>**) is used to state that an **entity** is part of another **entity**.
+The reverse is `part_of` (alias: **<**).
 
 Examples:
 
@@ -65,23 +75,40 @@ We may also want to state that an entity does **not have part** another entity, 
 `aism-antenna !< aism-insect_head;`
 
 
-### - `has_characteristic` and `inheres_in`
+### `has_characteristic` and `inheres_in`
 
-The property `has_characteristic` (alias: >>) is used to state that an **entity** is characterised by some **quality**.
+The property `has_characteristic` (alias: **>>**) is used to state that an **entity** is characterised by some **quality**.
 
 `aism-insect_head >> pato-red;`
 
-The reverse property `inheres_in` (alias: <<) can also be used to state that a quality inheres in some entity.
+The reverse property `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity.
 
 `pato-red << aism-insect_head;`
 
-### - `encircles` and `encircled_by`
+### `encircles` and `encircled_by`
+
+The property `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are appendage sclerite (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example, you may want to say that the protibia has (=encircles) a seta:
+
+`aism-protibia -> aism-cuticular_seta;`
+
+The reverse property is `encircled_by` (alias: **<-**):
+
+`aism-cuticular_seta <- aism-protibia;`
+
+### Relative comparison
+
+The relative comparison pattern is used to express that the extent of the quality of a structure is **larger than** or **smaller than** that of another quality. For this, we use the properties `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. The pattern is expressed in the form:
+
+`'E1' >> 'Q1' |>| 'E2' >> 'Q2'` or `'E1' >> 'Q1' |>| 'E2' >> 'Q2'`
+
+For example, to say that the length of the protibia is larger than the length of the protarsus (= the protibia is longer than the protarsus):
+
+`aism-protibia >> pato-length |>| pato-length << aism-protarsus;`
 
 
--> encircles
-<- encircled_by
-|>| increased_in_magnitude_relative_to
-|<| decreased_in_magnitude_relative_to
+### Relative measurements
+
+### Absolute measurements
 
 
 ### Presence and absence
