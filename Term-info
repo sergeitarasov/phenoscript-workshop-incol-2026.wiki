@@ -1,0 +1,49 @@
+
+# Finding and Using Ontology Terms
+
+Phenoscript descriptions are built from ontology terms — controlled vocabulary items representing anatomical structures, qualities, relationships, and specimen metadata. This page explains how to find and look up the terms you need.
+
+---
+
+## Terms Appear Automatically as Snippets
+
+As soon as you start typing in a `.yphs` or `.phs` file, VS Code will suggest matching ontology terms as **snippets**. Each snippet shows the term's label and its ontology prefix (e.g., `aism-`, `pato-`, `ro-`).
+
+- Type the beginning of a term label — suggestions appear in the autocomplete dropdown
+- Use the **arrow keys** to browse and **Tab** or **Enter** to insert
+- Snippets labelled **(C)** create class nodes; **(OP)**, **(DP)**, **(AP)** create edges
+
+You do **not** need to memorise IRIs or prefixes — just start typing a word and select the right term from the list.
+
+---
+
+## Viewing Term Info in VS Code
+
+To inspect any term already in your file — its full IRI, human-readable label, and definition:
+
+**Hover** over the term in the editor. A tooltip will appear with the term's details fetched directly from the source ontology.
+
+This works for all terms from AISM, PATO, COLAO, UBERON, RO, and the other ontologies bundled with Phenoscript.
+
+---
+
+## External Term Lookup Tables
+
+Some ontologies — especially PATO, AISM, and COLAO — contain thousands of terms. The lookup tables below let you **search and browse** all available terms in a browser, which can be easier than scrolling through autocomplete suggestions when you are not sure what a structure or quality is called.
+
+| Ontology | What it covers | Lookup table |
+|----------|---------------|--------------|
+| **PATO** | Phenotypic qualities: colours, shapes, textures, sizes, counts, … | [pato-qualities/table.html](https://sergeitarasov.github.io/insectKG100/ontologies/pato-qualities/table.html) |
+| **AISM + COLAO** | Insect anatomy (general) + Coleoptera-specific structures | [aism-terms/table.html](https://sergeitarasov.github.io/insectKG100/ontologies/aism-terms/table.html) |
+
+Each table is searchable by label. Once you find the term you need, copy its label and start typing it in VS Code — it will appear in autocomplete.
+
+---
+
+## Example File
+
+A worked example describing *Scarabaeus* specimens is available here:
+
+[`scarabaeus_madagascar.yphs`](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/examples/Scarabaeus/phenotypes/scarabaeus_madagascar.yphs)
+
+Download the file and paste it into your project's `phenotypes/` folder to explore a realistic description before writing your own.
