@@ -12,6 +12,10 @@
 - [Day 3 — Finalizing](Day-3-Finalize)
 - [Day 3 — Repo Testing](Day-3-Repo)
 
+**Annotation**
+
+-[Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
+
 **Reference**
 - [Installation Guide](Installation-Guide)
 - [Homework](Homework)
