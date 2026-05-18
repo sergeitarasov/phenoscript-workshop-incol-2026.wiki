@@ -1,4 +1,6 @@
-[](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/icons/tarasov-lab.png)
+
+
+![Tarasov Lab](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/icons/tarasov-lab.png)
 
 # Installing and Setting Up Phenoscript
 
