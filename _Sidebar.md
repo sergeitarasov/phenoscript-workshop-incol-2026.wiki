@@ -15,6 +15,7 @@
 **Annotation**
 
 - [Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
+- [Introduction to Phenoscript](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Introduction-to-Phenoscript)
 
 **Reference**
 - [Installation Guide](Installation-Guide)
