@@ -61,7 +61,7 @@ For example, in some Coleoptera, legs are variously rotated around their proximo
 
 ![Position 1](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg)
 
-![Position 2](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg)
+<img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="500" />
 
 ## Main types of phenotypic statement
 
