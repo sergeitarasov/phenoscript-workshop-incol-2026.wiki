@@ -46,7 +46,7 @@ EXPAND
 
 ## Main types of phenotypic statement
 
-### `has_part` and `part_of`
+### - `has_part` and `part_of`
 
 The property `has_part` (alias: \>) is used to state that an **entity** is part of another **entity**.
 The reverse is `part_of` (alias: <).
@@ -65,7 +65,7 @@ We may also want to state that an entity does **not have part** another entity, 
 `aism-antenna !< aism-insect_head;`
 
 
-### `has_characteristic` and `inheres_in`
+### - `has_characteristic` and `inheres_in`
 
 The property `has_characteristic` (alias: >>) is used to state that an **entity** is characterised by some **quality**.
 
@@ -75,7 +75,7 @@ The reverse property `inheres_in` (alias: <<) can also be used to state that a q
 
 `pato-red << aism-insect_head;`
 
-### `encircles` and `encircled_by`
+### - `encircles` and `encircled_by`
 
 
 -> encircles
