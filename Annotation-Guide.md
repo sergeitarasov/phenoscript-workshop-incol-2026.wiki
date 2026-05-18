@@ -23,7 +23,7 @@ graph LR
     linkStyle default stroke:#0077be
 ```
 
-Triplets can be combined in longer statements:
+Triplets can be combined into longer statements:
 
 ```mermaid
 graph LR
