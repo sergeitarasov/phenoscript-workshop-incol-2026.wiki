@@ -1,3 +1,5 @@
+
+
 # Installing and Setting Up Phenoscript
 
 This page guides you through installing the Phenoscript VS Code extension, setting up your first project, and configuring a few helpful features that make writing descriptions more comfortable.
@@ -75,7 +77,33 @@ Open the file **`example.phs`** in your project — this is where trait descript
 2. In the Phenoscript panel, click **Convert to OWL + Text**.
 3. The first time you run this, VS Code will automatically pull the required Docker image — this may take a few minutes depending on your internet connection. Subsequent runs will be fast.
 4. If the conversion succeeds, two output files are generated:
-   - An **OWL file** (`.owl`) — a semantic ontology file for use in Protégé or downstream analyses.
-   - An **HTML file** — a human-readable natural language description suitable for use in publications.
+   - An **OWL file** (`.owl` in `output/owl_init/`) — a semantic ontology file for use in Protégé or downstream analyses.
+   - An **HTML file** (in `output/nl/`) — a human-readable natural language description suitable for use in publications.
 
 > If the conversion fails, check that Docker is running. If it is, open the VS Code terminal and look for error messages in the output panel.
+
+---
+
+## Main Features
+
+### Ontology Term Info
+
+Hover over any ontology term in a `.yphs` or `.phs` file (e.g., `pato-red`) to see its **IRI, label, and definition** fetched from the source ontology — without leaving the editor.
+
+### Syntax Checking
+
+Click **Check Syntax** in the Phenoscript sidebar to validate your `.yphs` file before running a full conversion. Any errors are reported with line numbers in the output panel.
+
+### YPHS → PHS Preview
+
+Right-click the active `.yphs` file and select **YPHS → PHS** to expand all YAML blocks into raw Phenoscript statements. The result opens in a side panel so you can inspect exactly how the converter interprets your descriptions. No file is saved to disk.
+
+---
+
+## Converter Outputs
+
+| Output | Folder | Description |
+|--------|--------|-------------|
+| **OWL ABox** | `output/owl_init/` | Machine-readable knowledge graph — the core semantic output for reasoning and SPARQL querying |
+| **Natural language text** | `output/nl/` | HTML and Markdown descriptions auto-generated from your traits, enriched with GBIF taxonomy |
+| **SHACL report** | `output/log-shacl/` | SHACL (Shapes Constraint Language) validates the ABox against a set of structural rules and flags missing required fields or errors |
