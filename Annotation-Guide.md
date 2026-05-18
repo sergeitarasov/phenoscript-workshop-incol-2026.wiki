@@ -59,8 +59,9 @@ In some cases, the positional conventions adopted in the anatomy ontologies and 
 
 For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera.
 
+![Position 1](../images/position_1.jpg)
 
-
+![Position 2](../images/position_2.jpg)
 
 ## Main types of phenotypic statement
 
