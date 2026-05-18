@@ -7,11 +7,11 @@ This guide explains the best practice to write phenotypic statements in Phenoscr
 
 Descriptions involve three major objects:
 
-- entity: something that exists and can be referred to as a distinct thing. In Phenoscipt we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
+- **entity**: something that exists and can be referred to as a distinct thing. In Phenoscipt we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
 
-- quality: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter). 
+- **quality**: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter). 
 
-- property: defines relationships between an entity and a quality or another entity (e.g., part of, has characteristic, parallel to).
+- **property**: defines relationships between an entity and a quality or another entity (e.g., part of, has characteristic, parallel to).
 
 
 Phenotypic statements are built as triplets connecting an entity to an entity or a quality through a property:
@@ -20,7 +20,7 @@ Phenotypic statements are built as triplets connecting an entity to an entity or
 
 Triplets can be combined in longer statements:
 
-*some entity - some property - some entity - some entity/quality*
+*some entity - some property - some entity - some property - some entity/quality*
 
 
 In Phenoscript, each object is written with a prefix referring to the ontology from which it comes from:
@@ -30,6 +30,12 @@ In Phenoscript, each object is written with a prefix referring to the ontology f
 Properties are written by adding a period:
 
 `.ro-adjacent_to`, `.phs-has_element_count`
+
+
+Finally, each statement must be closed by a semicolon. For example, the statement "protibia is red" would be:
+
+`aism-protibia .ro-has_characteristic pato-red;`
+
 
 
 ## Positional terminology
@@ -56,17 +62,22 @@ We may also want to state that an entity does **not have part** another entity, 
 
 `aism-insect_head !> aism-antenna;`
 
-`aism-antenna <! aism-insect_head;`
+`aism-antenna !< aism-insect_head;`
 
 
 ### `has_characteristic` and `inheres_in`
 
-`has_characteristic` (alias: \>) is used to state that an **entity** is characterised by some **quality**.
+The property `has_characteristic` (alias: >>) is used to state that an **entity** is characterised by some **quality**.
 
-\> has_part
-< part_of
->> has_characteristic (=bearer of)
-\<< inheres_in
+`aism-insect_head >> pato-red;`
+
+The reverse property `inheres_in` (alias: <<) can also be used to state that a quality inheres in some entity.
+
+`pato-red << aism-insect_head;`
+
+### `encircles` and `encircled_by`
+
+
 -> encircles
 <- encircled_by
 |>| increased_in_magnitude_relative_to
