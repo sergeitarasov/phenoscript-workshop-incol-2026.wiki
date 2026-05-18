@@ -17,8 +17,6 @@ Descriptions involve three major ontology objects:
 
 Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a property:
 
-*some entity - some property - some entity/quality*
-
 ```mermaid
 graph LR
     A["some entity"] -- some property --> B["some entity/quality"]
@@ -26,8 +24,6 @@ graph LR
 ```
 
 Triplets can be combined in longer statements:
-
-*some entity - some property - some entity - some property - some entity/quality*
 
 ```mermaid
 graph LR
@@ -80,21 +76,13 @@ For example, in some Coleoptera, legs are variously rotated around their proximo
 
 ### 1. `has_part` and `part_of`
 
-The property `has_part` (alias: **\>**) is used to state that an **entity** is part of another **entity**.
-The reverse is `part_of` (alias: **<**).
-
-Examples:
+The property `has_part` (alias: **\>**) is used to state that an **entity** is part of another **entity**:
 
 `this > aism-insect_head;`
 
+The reverse property is `part_of` (alias: **<**), which, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
+
 `aism-insect_head < this;`
-
-
-We may also want to state that an entity does **not have part** another entity, which can be done by negating `has part`. The same is possible for `part_of`.
-
-`this !> aism-antenna;`
-
-`aism-antenna !< this;`
 
 
 ### 2. `has_characteristic` and `inheres_in`
@@ -103,19 +91,12 @@ The property `has_characteristic` (alias: **>>**) is used to state that an **ent
 
 `this > aism-insect_head >> pato-red;`
 
-The reverse property `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity:
+The reverse property `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity. This property, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
 `pato-red << aism-insect_head < this;`
 
 
-### 3. Presence and absence
-
-The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the qualities `present` or `absent`. For example, to say that the head has/lacks the antenna:
-
-`this > aism-insect_head > aism-antenna >> pato-present;` / `this > aism-insect_head > aism-antenna >> pato-absent;`
-
-
-### 4. `encircles` and `encircled_by`
+### 3. `encircles` and `encircled_by`
 
 The property `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are appendage sclerite (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example, you may want to say that the protibia has (=encircles) a seta:
 
@@ -125,11 +106,25 @@ The reverse property is `encircled_by` (alias: **<-**):
 
 `aism-cuticular_seta <- aism-protibia < this;`
 
+
+### 4. Presence and absence
+
+The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the qualities `present` or `absent`. For example, to say that the head has/lacks the antenna:
+
+`this > aism-insect_head > aism-antenna >> pato-present;` / `this > aism-insect_head > aism-antenna >> pato-absent;`
+
+
+We may also state the absence of a structure by saying that an entity does **not have part** another entity, which can be done by negating `has_part`. The same is possible for `encircles`.
+
+`this !> aism-antenna;`
+
+`aism-protibia !-> aism-cuticular-seta;`
+
 ### 5. Relative comparison
 
 The relative comparison pattern is used to compare the extents of two qualities, *i.e.* if one is **larger than** or **smaller than** another. For this, we use the properties `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
 
-`'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (larger than) or `'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (smaller than)
+<code class="language-python">'E1' >> 'Q1' |>| 'E2' >> 'Q2'</code> (larger than) or <code class="language-python">'E1' >> 'Q1' |>| 'E2' >> 'Q2'</code> (smaller than)
 
 The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, and then filling the different elements with the relevant entities and qualities. 
 For example, to say that the length of the protibia is larger than the length of the protarsus (=the protibia is longer than the protarsus):
@@ -141,7 +136,7 @@ For example, to say that the length of the protibia is larger than the length of
 
 The relative measurement pattern allows to measure the quality of an entity using as measurement unit the quality of another unit. The pattern can be generated automatically as a YAML block from the snippets dropdown menu by typing **tmp**, and it is expressed in the form:
 
-    ```
+    ```py
     relative_measurement:
       .measured_trait:
         .entity: 'E1'
@@ -154,7 +149,7 @@ The relative measurement pattern allows to measure the quality of an entity usin
 
  For example, to say that the length of the protibia is 3 times the length of the protarsus:
 
-    ```
+    ```py
     #>>>YAML relative_measurement
     relative_measurement:
       .measured_trait:
@@ -172,7 +167,7 @@ The relative measurement pattern allows to measure the quality of an entity usin
 
 The absolute measurement pattern allows to provide a measurement value of a quality using standard measurement units (length, volume, mass, etc.). It is also generated automatically from the snippets dropdown menu by typing **tmp** and it is expressed in the form:
 
-    ```
+    ```py
     absolute_measurement:
         .measured_entity: 'E'
         .measured_quality: 'Q'
@@ -182,7 +177,7 @@ The absolute measurement pattern allows to provide a measurement value of a qual
 
 For example, to say that the body length of an insect is 21.5 mm:
 
-    ```
+    ```py
     #>>>YAML absolute_measurement
     absolute_measurement:
         .measured_entity: this
@@ -265,7 +260,7 @@ If we are not interested in referring to some specific element of the series, `u
 
 ***Example 1***. Dorsal margin of protibia with 3 cuticular teeth:
 
-```
+```py
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> (aism-serial_position_id_1);
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> (aism-serial_position_id_2);
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> (aism-serial_position_id_3);
@@ -277,13 +272,13 @@ If the series of structures is present in two specular copies on the left and ri
 
 ***Example 2***. Anterior margin of clypeus with four teeth (assuming there are two pairs of specular teeth):
 
-```
+```py
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if, on each side, tooth 1 is medial to tooth 2: 
 
-```
+```py
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-9e09d9 >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-1f5b66 >> (aism-serial_position_id_2, pato-bilaterally_paired);
 aism-cuticular_tooth:id-9e09d9 .aism-medial_to aism-cuticular_tooth:id-1f5b66;
