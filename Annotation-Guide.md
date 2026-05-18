@@ -65,13 +65,13 @@ Also note that, after the first time you state the presence of that specific str
 
 ## Positional terminology
 
-Positional terms must refer to the main insect body axes and not the relative axis of each structure. Terminology must be adopted consistently throughout the descriptions.
+Positional terms must consistently refer to the main insect body axes and not the relative axis of each structure.
 
 <img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg" alt="Position 1" width="700" />
 
-In some cases, the positional conventions adopted in the anatomy ontologies and in Phenoscript may be counterintuitive for taxonomists used to traditional taxon-specific terms. However, it is important to remind that, in order to guarantee a consistent description of morphology across different insect families and orders, the general positional conventions used in the ontologies must be utilized. 
+In some cases, the positional conventions adopted in the anatomy ontologies (and therefore in Phenoscript) may be counterintuitive for taxonomists used to traditional taxon-specific terms. However, it is important to remind that, in order to guarantee a consistent description of morphology across different insect families and orders, only the general positional conventions used in the ontologies must be utilized. 
 
-For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid which are in fact on the actual dorsal region of the protibia.
+For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below).
 
 <img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="700" />
 
