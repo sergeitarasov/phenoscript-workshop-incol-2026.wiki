@@ -19,9 +19,22 @@ Phenotypic statements are built as triplets connecting an entity to another enti
 
 *some entity - some property - some entity/quality*
 
+```mermaid
+graph LR
+    A["some entity"] -- some property --> B["some entity/quality"]
+    linkStyle default stroke:#0077be
+```
+
 Triplets can be combined in longer statements:
 
 *some entity - some property - some entity - some property - some entity/quality*
+
+```mermaid
+graph LR
+    A["some entity"] -- some property --> B["some entity"]
+    B -- some property --> C["some entity/quality"]
+    linkStyle default stroke:#0077be
+```
 
 --------------------------------------------------------------
 
@@ -42,7 +55,7 @@ and each statement must be closed by a semicolon. For example, the statement "pr
 
 Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu). You will need to use this tag every time you are referring to that individual throughout the description. For example, to state that the protibia is red and has a dorsal margin:
 
-```
+```py
 aism-protibia:id-1954fa .ro-has_characteristic pato-red;
 aism-protibia:id-1954fa .bfo-has_part bspo-dorsal_margin;
 ```
