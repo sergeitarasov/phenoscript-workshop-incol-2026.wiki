@@ -12,10 +12,10 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 ### Day 1 — Tuesday, May 19
 
-- 09:00–09:20 **Intro to Workshop** *(Sergei)*
+- 09:00–09:20 **Introduction to the Workshop** *(Sergei)*
     - Breakout room rooms
     - Q&A
-- 09:20–10:20 **Lecture: Intro to Insect Ontologies** *(Jennifer)*
+- 09:20–10:20 **Lecture: Introduction to Insect Ontologies** *(Jennifer)*
 - 10:20–10:30 **Break**
 - 10:30–11:00 **Lecture: Intro to Phenoscript** *(Sergei)*
 - 11:00–12:00 **Phenoscript Demo & Hands-on** *(Sergei)*

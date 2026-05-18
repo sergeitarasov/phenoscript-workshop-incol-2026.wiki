@@ -37,6 +37,13 @@ Statements are expressed as a sequence of **nodes (N)** and **edges (.E)**, wher
 aism-fore_leg .ro-has_characteristic pato-red;
 ```
 
+```mermaid
+graph LR
+    A("aism-fore_leg") -- .ro-has_characteristic --> B(pato-red)
+    linkStyle default stroke:#0077be
+```
+
+
 The prefixes (`aism-`, `pato-`, `ro-`) indicate which ontology each term comes from. Morphological descriptions typically draw on more than a dozen ontologies.
 
 **Rules for statements:**
@@ -105,7 +112,7 @@ In this example, `.rdfs-label` is an AP edge and `.iao-has_measurement_value` is
 
 ## Aliases for Edges
 
-Full ontology property URIs are verbose. Phenoscript provides short **aliases** for the most commonly used edges to improve readability:
+Phenoscript provides short **aliases** for the most commonly used edges to improve readability:
 
 | Alias | Property |
 |-------|----------|
@@ -162,6 +169,26 @@ DATA = {
 }
 ```
 
+```mermaid
+graph LR
+    ORG("uberon-male_organism:genus_species<br/>AND uberon-adult_organism<br/>AND dwc-Preserved_Specimen")
+    ORG -- .rdfs-label --> LABEL("'Genus species'")
+    ORG -- .dwc-Catalog_Number --> CAT("'CATALOG_NUMBER'")
+    ORG -- .ro-has_role_in_modeling --> TU(cdao-TU)
+    TU -- .iao-denotes --> TAX("taxrank-species:yml-2db3c3")
+    TAX -- .dwc-Taxon_ID_taxonID --> GBIF("'gbif.org/.../GBIF_ID'")
+    TAX -- .rdfs-label --> TLABEL("'tax_Genus species'")
+    TAX -- .phs-represents_specimen --> ORG
+    ORG -- .phs-represents_taxon --> TAX
+
+    linkStyle default stroke:#0077be
+    style LABEL fill:#ffd580
+    style CAT fill:#ffd580
+    style TLABEL fill:#ffd580
+    style GBIF fill:#ffd580
+```
+
+
 To simplify this, Phenoscript supports **YAML blocks** that express the same information in a compact, table-like format. The example below describes a preserved male adult specimen (*Carabus nemoralis*, voucher `Luomus:123`) that is red and oval:
 
 ```py
@@ -194,27 +221,32 @@ OTU = {
 - To see how a YAML block expands into a graph, right-click the active file and select **YPHS → PHS**.
 - Always use a GBIF identifier to link your taxon to a global registry. Search for species at [gbif.org/species/search](https://www.gbif.org/species/search?q=).
 - To insert template snippets for existing species, start typing `tmp` and select **Tmp: Described species**. For new species not yet in GBIF, use **Tmp: New species** (requires a ZooBank ID and a GBIF ID for the parent genus).
-- The keyword `this` in `this >> pato-red` refers to the first class listed under `.is_a` — in the example above, `uberon-male_organism`. Because morphological traits always belong to a specific organism individual, `this` acts as a convenient shorthand so you do not need to repeat the full tagged node name on every line.
+- The keyword `this` in `this >> pato-red` refers to the first class listed under `.is_a` — in the example above, `uberon-male_organism`. Because morphological traits always belong to a specific organism individual, `this` acts as a convenient shorthand so you do not need to repeat the full node name on every line.
+
+**Example:**
+
+```py
+# YAML block for new species
+
+#>>>YAML new_species
+new_species:
+    .id: genus_species
+    .rdfs-label: 'Genus species'
+    .zoobank_id: 'http://zoobank.org/ZOOBANK_ID'
+    .dwc-Parent_Name_Usage_ID: 'https://www.gbif.org/species/GBIF_ID_of-Parent-Genus'
+    .dwc-Catalog_Number:
+        - 'CATALOG_NUMBER'
+    .is_a:
+        - uberon-male_organism
+        - uberon-adult_organism
+        - dwc-Preserved_Specimen
+#<<<YAML
+```
+
 
 ---
 
-## Node Lists: `(N1, N2, N3)`
 
-A **node list** allows one node to be linked to multiple nodes simultaneously using compact notation. The syntax `N1 .E (N2, N3, N4)` means that N1 is linked to each of N2, N3, and N4 via `.E`.
-
-```py
-# Assign two qualities to the same organism at once:
-uberon-male_organism >> (pato-red, pato-convex);
-```
-
-This is equivalent to writing the two statements separately:
-
-```py
-uberon-male_organism >> pato-red;
-uberon-male_organism >> pato-convex;
-```
-
----
 
 ## Negation Operator: `!`
 
@@ -266,3 +298,22 @@ graph LR
     A("uberon-male_organism:id-1") -- .ro-has_characteristic --> C(pato-convex)
     linkStyle default stroke:#0077be
 ```
+
+
+## Node Lists: `(N1, N2, N3)`
+
+A **node list** allows one node to be linked to multiple nodes simultaneously using compact notation. The syntax `N1 .E (N2, N3, N4)` means that N1 is linked to each of N2, N3, and N4 via `.E`.
+
+```py
+# Assign two qualities to the same organism at once:
+uberon-male_organism >> (pato-red, pato-convex);
+```
+
+This is equivalent to writing the two statements separately:
+
+```py
+uberon-male_organism:id-1 >> pato-red;
+uberon-male_organism:id-1 >> pato-convex;
+```
+
+---
