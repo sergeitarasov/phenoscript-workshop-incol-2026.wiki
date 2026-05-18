@@ -49,16 +49,19 @@ and each statement must be closed by a semicolon. For example, the statement "pr
 
 --------------------------------------------------------------
 
-Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu). You will need to use this tag every time you are referring to that individual throughout the description. For example, to state that the protibia is red and has a dorsal margin:
+Don't forget that the described specimen, to which all statements refer, can be referred to as `this`. For exmaple, to say that the insect is red, you can simply write:
+
+`this .ro-has_characteristic pato-red;`
+
+
+Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu). You will need to use this tag every time you are referring to that same structure throughout the description. For example, to state that the protibia is red and has a dorsal margin:
 
 ```py
-aism-protibia:id-1954fa .ro-has_characteristic pato-red;
+this > aism-protibia:id-1954fa .ro-has_characteristic pato-red;
 aism-protibia:id-1954fa .bfo-has_part bspo-dorsal_margin;
 ```
 
-Lastly, don't forget that the described specimen, to which all statements refer, can be referred to as `this`. For exmaple, to say that the insect is red, you can simply write:
-
-`this .ro-has_characteristic pato-red;`
+Also note that, after the first time you state the presence of that specific structure, you do not need to state again that the structure is `part_of this` in the following statements about it. The existence of that structure has already been encoded the first time you declared it.
 
 ## Positional terminology
 
