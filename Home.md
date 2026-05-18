@@ -7,6 +7,10 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 ---
 
+## It's importnat to have these siftware installed
+
+- Install [VS Code](https://code.visualstudio.com) (for writing Phenoscript), [Docker](https://www.docker.com/products/docker-desktop/) (to run the necessary software), and [Protégé](https://protege.stanford.edu) (ontology editor). All of them are free.
+
 ## Schedule
 
 ### Day 1 — Tuesday, May 19

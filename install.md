@@ -1,198 +1,81 @@
-# Install the Phenoscript VS Code extension
+# Installing and Setting Up Phenoscript
 
+This page guides you through installing the Phenoscript VS Code extension, setting up your first project, and configuring a few helpful features that make writing descriptions more comfortable.
 
-The Phenoscript VS Code extension provides syntax highlighting and snippets for writing Phenoscript descriptions. Here's how to install it.
+---
 
-1. Open [VS Code](https://code.visualstudio.com/) and click on the Extensions icon in the left-hand sidebar (or press Ctrl+Shift+X on Windows or Cmd+Shift+X on Mac).
-2. In the search bar at the top of the Extensions panel, type in the extension name 'Phenoscript'.
-3. Select the 'Phenoscript' extension from the search results.
-4. Click the "Install" button on the extension's page.
-5. Wait for the installation to complete. This may take a few moments.
-6. After the installation is complete, the extension will be enabled in VS Code and you can start using it. Restarting VS Code may be necessary.
+## Prerequisites
 
-# Configure Additional Handy Features for Phenoscript.
+Before installing Phenoscript, make sure you have the following software installed. All of them are free.
 
-A few handy features are available in VS Code that should be set up manually. They will make using Phenoscript more convenient.
+| Software | Purpose | Download |
+|----------|---------|----------|
+| **VS Code** | Writing Phenoscript descriptions | [code.visualstudio.com](https://code.visualstudio.com) |
+| **Docker Desktop** | Running the Phenoscript conversion pipeline | [docker.com](https://www.docker.com/products/docker-desktop/) |
+| **Protégé** | Viewing and exploring OWL ontology output | [protege.stanford.edu](https://protege.stanford.edu) |
 
+> ⚠️ **Docker must be running in the background** whenever you use Phenoscript's conversion features. It does not need to be open as a window — it just needs to be active.
 
+---
 
-## 1. Disable Word-Based Suggestions in VScode.
+## Install the Phenoscript VS Code Extension
 
-By default, VS Code displays any text you have ever entered in your file as snippets in the auto-complete menu. It would be much better to disable this option for Phenoscript `.phs` files. Here is how to do it.
+**📹 Video walkthrough:** [Watch: Installing Phenoscript](https://sergeitarasov.github.io/insectKG100/videos/install.mp4)
 
-1. Open VS Code and press the Ctrl+Shift+P shortcut (or Cmd+Shift+P on macOS) to access the Command Palette. 
-2. In the Command Palette's search bar type “settings.json” and from the drop-down menu select "Open User Settings JSON". It will open a settings.json file that looks like this:
+The Phenoscript extension adds syntax highlighting, ontology term snippets, and conversion tools directly into VS Code.
 
+1. Open VS Code and click the **Extensions** icon in the left-hand sidebar, or press `Ctrl+Shift+X` (Windows/Linux) / `Cmd+Shift+X` (macOS).
+2. In the search bar at the top of the Extensions panel, type **Phenoscript**.
+3. Select the **Phenoscript** extension from the search results.
+4. Click **Install** and wait for the installation to finish.
+5. When prompted, select the **Phenoscript Dark** theme — it is designed to visually distinguish the different elements of Phenoscript syntax.
 
-```json
-{
+### After Installation
 
-"security.workspace.trust.untrustedFiles": "open",
+Once installed, a **P icon** will appear in the left-hand Activity Bar.
 
-"settingsSync.ignoredSettings": []
-}
-```
+- Click the P icon to open the Phenoscript side panel.
+- **Recommended:** move the panel to the right side for a better layout. Right-click the P icon → **Move to** → **Secondary Side Bar** (right panel). This keeps the file explorer and Phenoscript panel visible at the same time.
+- If you accidentally close the panel, click the **Toggle Secondary Side Bar** button in the top-right corner of the VS Code window (or press `Ctrl+Alt+B` / `Cmd+Alt+B`).
 
-3. Add `"[phs]": {"editor.wordBasedSuggestions": false },` to the file, so it looks like:
+---
 
-```json
-{
+## Hello World: Your First Phenoscript Project
 
-"security.workspace.trust.untrustedFiles": "open",
+**📹 Video walkthrough:** [Watch: Getting Started with Phenoscript](https://sergeitarasov.github.io/insectKG100/videos/phs-start.mp4)
 
-"[phs]": {"editor.wordBasedSuggestions": false },
+This section walks you through creating a minimal working project and running your first conversion.
 
-"settingsSync.ignoredSettings": []
-}
+### Step 1 — Create a New Project
 
-```
+1. In the Phenoscript side panel, click **Create New Project**.
+2. A file dialog will open — select the **parent directory** where you want the project folder to be created (not the folder itself).
+3. Enter a project name following this convention: `lastname-TaxonGroup`, e.g., `jsmith-Carabidae` or `tarasov-Scarabaeinae`. Consistent naming makes it easier to share and identify projects.
 
-4. Save the settings.json file and restart VS Code. Done!
+### Step 2 — Configure the Project
 
+After the project is created, VS Code will automatically open the **`phs-config.yaml`** file. This file controls:
 
-## 2. Highlight All Occurrences of Selected Words
+- Which ontologies are imported (anatomy, phenotype, taxonomy, etc.)
+- Your name ORCID identifier (for provenance)
+- The project name
 
-This handy feature allows you to quickly find the same words and subwords in the text.
+For most users, the **default settings are appropriate for insects** and do not need to be changed. Fill in only:
 
-1. Navigate to VS Code Extensions, type in [highlight-icemode extension](https://marketplace.visualstudio.com/items?itemName=iceliu.highlight-icemode) in the search bar and install it.
-2. Open VS Code and press the Ctrl+Shift+P shortcut (or “Cmd+Shift+P on macOS) to access the Command Palette. 
-3. In the Command Palette's search bar type “settings.json” and from the drop-down menu select "Open User Settings JSON". It will open the settings.json file.
-4. Add the text embedded within this scope `"workbench.colorCustomizations": {...},` to the settings.json. So, the final text in the file looks like this:
+- `Your Name: https://orcid.org/0000-0000-0000-0000` — your name and ORCID ID (e.g., `0000-0001-2345-6789`). Get one free at [orcid.org](https://orcid.org) if you don't have one.
+- `projectName` — a short descriptive name for the project.
 
-```json
-{
+### Step 3 — Write Your First Description
 
-"security.workspace.trust.untrustedFiles": "open",
+Open the file **`example.phs`** in your project — this is where trait descriptions are written. It contains a working example you can modify and run.
 
-"[phs]": {"editor.wordBasedSuggestions": false },
+### Step 4 — Run the Conversion
 
-"workbench.colorCustomizations": {
-    "editor.selectionBackground":
-    "#FFFF96", 
-    // 'you can set other color'
-    "editor.findMatchBackground":
-    "#FFFF96", 
-    // 'you can set other color'
-    "editor.selectionHighlightBackground":
-    "#8f0541d4", 
-    // 'required important'
-    "editor.findMatchHighlightBackground":
-    "#00000000", 
-    // 'required important'
-    "editor.wordHighlightBackground":
-    "#00000000", 
-    //'required important'
-    "editorBracketMatch.border":
-    "#FF0000", 
-    //'you can set other color'
-    "editorBracketMatch.background":
-    "#0052cc" 
-    // 'you can set other color'
-},
+1. Make sure **Docker Desktop is running** in the background.
+2. In the Phenoscript panel, click **Convert to OWL + Text**.
+3. The first time you run this, VS Code will automatically pull the required Docker image — this may take a few minutes depending on your internet connection. Subsequent runs will be fast.
+4. If the conversion succeeds, two output files are generated:
+   - An **OWL file** (`.owl`) — a semantic ontology file for use in Protégé or downstream analyses.
+   - An **HTML file** — a human-readable natural language description suitable for use in publications.
 
-"settingsSync.ignoredSettings": []
-}
-
-```
-
-5. Save the settings.json file. You're done! VS Code may need to be restarted.
-
-
-
-
-## Enable Colorful Comments
-
-Enabling colorful comments is a helpful way to visually distinguish various file sections and highlight reviewer suggestions.
-
-1. To achieve this, you can install the [Highlight package](https://marketplace.visualstudio.com/items?itemName=fabiospampinato.vscode-highlight) and configure your settings.json as previously outlined in the earlier step.
-2. Open VS Code and press the Ctrl+Shift+P shortcut (or “Cmd+Shift+P on macOS) to access the Command Palette. 
-3. In the Command Palette's search bar type “settings.json” and from the drop-down menu select "Open User Settings JSON". It will open the settings.json file.
-4. Add the text embedded within this scope `"highlight.regexes": {...},` to the settings.json. So, the final text in the file looks like this:
-
-
-```json
-{
-
-"security.workspace.trust.untrustedFiles": "open",
-
-"[phs]": {"editor.wordBasedSuggestions": false },
-
-
-
-"highlight.regexes": {
-    "(#// ?OTUName:?)(.*)": {
-    "filterLanguageRegex": "phs",
-    "decorations": [
-        {
-        "overviewRulerColor": "#055d60",
-        "backgroundColor": "#055d60",
-        "color": "#ffffff",
-        "fontWeight": "bold"
-        },
-        {
-        "backgroundColor": "#ffcc00",
-        "color": "#1f1f1f"
-        }
-    ]
-    },
-    "(#// FIXIT:?)(.*)": {
-        "filterLanguageRegex": "phs",
-        "decorations": [
-        {
-            "overviewRulerColor": "#d90000",
-            "backgroundColor": "#d90000",
-            "color": "#1f1f1f",
-            "fontWeight": "bold"
-        },
-        {
-            "backgroundColor": "#ff0000",
-            "color": "#1f1f1f"
-        }
-        ]
-        },
-        "(#// RES:?)(.*)": {
-        "filterLanguageRegex": "phs",
-        "decorations": [
-            {
-            "overviewRulerColor": "#1292B2",
-            "backgroundColor": "#1292B2",
-            "color": "#1f1f1f",
-            "fontWeight": "bold"
-            },
-            {
-            "backgroundColor": "#00CCFF",
-            "color": "#1f1f1f"
-            }
-        ]
-        },
-        "(#/)( .*)": {
-        "filterLanguageRegex": "phs",
-        "decorations": [
-            {
-            "overviewRulerColor": "#7DAA23",
-            "backgroundColor": "#7DAA23",
-            "color": "#1f1f1f",
-            "fontWeight": "bold"
-            },
-            {
-            "backgroundColor": "#A6E22E",
-            "color": "#1f1f1f"
-            }
-        ]
-        },
-    "(?<=^|\\W|_)(#[a-f0-9]{3,4}|#[a-f0-9]{6}|#[a-f0-9]{8}|rgba?\\s*\\([^)]*?\\)|hsla?\\s*\\([^)]*?\\)|aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyanaqua|darkblue|darkcyan|darkgoldenrod|darkgray|darkgreen|darkgrey|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategray|darkslategrey|darkturquoise|darkviolet|deeppink|deepskyblue|dimgray|dimgrey|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gray|green|greenyellow|grey|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgray|lightgreen|lightgrey|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategray|lightslategrey|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategray|slategrey|snow|springgreen|tan|teal|thistle|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen)(?=\\W|_|$)": [
-        {
-        "rangeBehavior": 1,
-        "borderWidth": "1px",
-        "borderColor": "$1",
-        "borderStyle": "solid"
-        }
-    ]
-},
-
-
-
-"settingsSync.ignoredSettings": []
-}
-
-```
+> If the conversion fails, check that Docker is running. If it is, open the VS Code terminal and look for error messages in the output panel.

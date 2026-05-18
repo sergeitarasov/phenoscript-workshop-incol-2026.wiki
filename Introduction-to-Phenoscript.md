@@ -1,28 +1,11 @@
-Here are all the general rules for writing Phenoscript descriptions.
+
+# General rules for writing Phenoscript descriptions.
 
 ## Comments
 
-The comments are indicated by the symbol `#`.
-
-![Demo](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/presentations/gif/demo.gif)
+The comments are indicated by the symbol `#`. they are not taken by converters and can be used to comment on features
 
 
-https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/presentations/gif/demo.mp4
-
-## Aliases:
-
-In semantic descriptions, most edges refer to the object properties, such as `has_part`, `bearer_of`, and their inverses. To improve the readability of Phenoscript descriptions, aliases can be used instead of those long labels. Phenoscript has the following aliases:
-
-- `>` [has_part](http://purl.obolibrary.org/obo/BFO_0000051)
-- `<` [part_of](http://purl.obolibrary.org/obo/BFO_0000050)
-- `>>` [has_characteristic (=bearer of)](http://purl.obolibrary.org/obo/RO_0000053)
-- `<<` [inheres_in](http://purl.obolibrary.org/obo/RO_0000052)
-- `->` [encircles](http://purl.obolibrary.org/obo/AISM_0000078)
-- `<-` [encircled_by](http://purl.obolibrary.org/obo/AISM_0000079)
-- `|>|` [increased_in_magnitude_relative_to](http://purl.obolibrary.org/obo/RO_0015007)
-- `|<|` [decreased_in_magnitude_relative_to](http://purl.obolibrary.org/obo/RO_0015008)
-
-Aliases can be customized by the user. The instructions will follow.
 
 ## Code Blocks
 
@@ -35,6 +18,9 @@ OTU = { # OTU block
   TRAITS = {} # TRIATS subblock
 }
 ```
+
+
+
 
 ## Semantic Statements
 
@@ -160,6 +146,22 @@ In this example all edges are OPs except '.rdfs-label' (AP) and '.iao-has_measur
 </details>
 
 
+
+
+## Aliases:
+
+In semantic descriptions, most edges refer to the object properties, such as `has_part`, `bearer_of`, and their inverses. To improve the readability of Phenoscript descriptions, aliases can be used instead of those long labels. Phenoscript has the following aliases:
+
+- `>` [has_part](http://purl.obolibrary.org/obo/BFO_0000051)
+- `<` [part_of](http://purl.obolibrary.org/obo/BFO_0000050)
+- `>>` [has_characteristic (=bearer of)](http://purl.obolibrary.org/obo/RO_0000053)
+- `<<` [inheres_in](http://purl.obolibrary.org/obo/RO_0000052)
+- `->` [encircles](http://purl.obolibrary.org/obo/AISM_0000078)
+- `<-` [encircled_by](http://purl.obolibrary.org/obo/AISM_0000079)
+- `|>|` [increased_in_magnitude_relative_to](http://purl.obolibrary.org/obo/RO_0015007)
+- `|<|` [decreased_in_magnitude_relative_to](http://purl.obolibrary.org/obo/RO_0015008)
+
+Aliases can be customized by the user. The instructions will follow.
 
 
 
