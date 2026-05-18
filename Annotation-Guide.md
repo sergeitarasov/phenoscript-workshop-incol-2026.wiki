@@ -150,7 +150,7 @@ The relative measurement pattern allows to measure the quality of an entity usin
 
  For example, to say that the length of the protibia is 3 times the length of the protarsus:
 
-    ```py
+```py
     #>>>YAML relative_measurement
     relative_measurement:
       .measured_trait:
@@ -161,24 +161,24 @@ The relative measurement pattern allows to measure the quality of an entity usin
         .quality: pato-length
       .value: 3
     #<<<YAML
-    ```
+```
 
 
 ### 7. Absolute measurements
 
 The absolute measurement pattern allows to provide a measurement value of a quality using standard measurement units (length, volume, mass, etc.). It is also generated automatically from the snippets dropdown menu by typing **tmp** and it is expressed in the form:
 
-    ```py
+```py
     absolute_measurement:
         .measured_entity: 'E'
         .measured_quality: 'Q'
         .value: 'Val'
         .unit: 'Unit'
-    ```
+```
 
 For example, to say that the body length of an insect is 21.5 mm:
 
-    ```py
+```py
     #>>>YAML absolute_measurement
     absolute_measurement:
         .measured_entity: this
@@ -186,7 +186,7 @@ For example, to say that the body length of an insect is 21.5 mm:
         .value: 21.5
         .unit: unit-millimeter
     #<<<\YAML
-    ```
+```
 
 ### 8. Element count
 
@@ -217,7 +217,7 @@ Other statements that can be useful in species descriptions involve other object
 
 You may then want to specify the degree of fusion of the spur to the tibia (for example, strongly fused). In this case, the quality `fused_to` is further specified as `increased_magnitude` through the property `has_modifier`:
 
-        `pato-fused_with:id-748ca8 .ro-has_modifier pato-increased_magnitude;`
+`pato-fused_with:id-748ca8 .ro-has_modifier pato-increased_magnitude;`
 
 
 ## Post-composition
