@@ -452,7 +452,7 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_4;
 ```
 
-<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true" alt="Protibia" width="350" />
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true" alt="Protibia" width="500" />
 
 --------------
 
@@ -466,7 +466,7 @@ this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-seria
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
 
-<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true" alt="Head Scarabaeus" width="350" />
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true" alt="Head Scarabaeus" width="500" />
 
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if, on each side, tooth 1 is medial to tooth 2: 
 
