@@ -10,10 +10,10 @@
 - [Phenoscript Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Introduction-to-Phenoscript)
 
 
-**Ontology Terms**
-- [Phenotypic Qualities (PATO)](https://sergeitarasov.github.io/insectKG100/ontologies/pato-qualities/table.html) |
-- [Insect anatomy (AISM + COLAO)](https://sergeitarasov.github.io/insectKG100/ontologies/aism-terms/table.html) |
-
+**Ontology Terms Lookup**
+- [Phenotypic Qualities (PATO)](https://sergeitarasov.github.io/insectKG100/ontologies/pato-qualities/table.html) 
+- [Insect anatomy (AISM + COLAO)](https://sergeitarasov.github.io/insectKG100/ontologies/aism-terms/table.html) 
+- [Ontology Lookup Service (OLS)](https://www.ebi.ac.uk/ols4/)
 
 **Annotation**
 
