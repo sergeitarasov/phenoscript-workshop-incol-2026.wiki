@@ -2,36 +2,25 @@
 
 ## Main Steps in the Workflow
 
-The Phenoscript sidebar guides you through three steps to produce a semantic knowledge base from your species descriptions.
+Creating a semantic description involves three steps, all accessible from the Phenoscript sidebar:
 
-**Step 1 — Write & Convert**
-Write your phenotype description in a `.yphs` file, then click **Convert to OWL + Text** to generate an OWL ontology file and a natural-language description (HTML / Markdown). Use **Check Syntax** to validate the file before conversion. This step is powered by Docker.
+1. **Write & Convert** — write trait statements and convert them to OWL and natural language text.
+2. **Build Knowledge Base** — merge and reason over the OWL output to produce a queryable knowledge base.
+3. **Submit** — package and submit your description to the repository.
 
-**Step 2 — Build Knowledge Base**
-Click **Get / Update Ontologies** to download and merge the ontologies declared in `phs-config.yaml`. Then click **Make KB (OWL → KB)** to materialise the ABox using the Whelk reasoner and produce `output/kb/<project>-kb.ttl`. This step is also powered by Docker.
+Today we will focus on **Step 1**; Steps 2 and 3 will be covered over the following days.
 
-**Step 3 — Submit**
-Click **Prepare for Submission** to validate SHACL logs and package your phenotypes into a `.zip` file for repository upload.
 
----
 
-## Main Features
 
-**YPHS → PHS Preview**
-
-Right-click any `.yphs` file in the editor and choose **YPHS → PHS (preview)** to instantly render the YAML-embedded phenotype blocks into a human-readable `.phs` preview. No file is saved to disk.
-
-**Ontology Term Info**
-
-Place the cursor on any ontology term in a `.yphs` or `.phs` file and press **⇧⌘E** (macOS) / **Shift+Ctrl+E** (Windows/Linux), or right-click → **PHS: Show Term Info**. A panel will open showing the term's label, definition, and synonyms fetched from the relevant ontology.
 
 ---
 
-## Semantic Statements
+## Semantic Statements as Graphs
 
 Phenoscript is based on the **Entity–Quality (EQ) syntax**: an *entity* represents an anatomical structure (e.g., fore tibia) and a *quality* describes a property of that structure (e.g., red). Together, they form a semantic statement.
 
-Statements are expressed as a sequence of **nodes (N)** and **edges (.E)**, where nodes are anatomical entities or their qualities, and edges are the relationships between them. For example, "fore leg is red" is written as:
+Statements are expressed as **Graphs** -- sequences of **nodes (N)** and **edges (E)**, where nodes are anatomical entities or their qualities, and edges are the relationships between them. For example, "fore leg is red" is written as:
 
 ```py
 aism-fore_leg .ro-has_characteristic pato-red;
@@ -102,11 +91,12 @@ VS Code snippets label each edge as **(OP)**, **(DP)**, or **(AP)**. Phenoscript
 **Example:**
 
 ```py
+aism-fore_leg .ro-has_characteristic pato-red;
 uberon-male_organism .rdfs-label 'Helictopleurus sicardi';
 uberon-male_organism .iao-has_measurement_value 2.0;
 ```
 
-In this example, `.rdfs-label` is an AP edge and `.iao-has_measurement_value` is a DP edge.
+In this example,  `.ro-has_characteristic` is an OP, `.rdfs-label` is an AP edge and `.iao-has_measurement_value` is a DP edge.
 
 ---
 
@@ -315,3 +305,26 @@ uberon-male_organism:id-1 >> pato-convex;
 ```
 
 ---
+
+
+## Exercise
+
+Write a description of your favourite species: fill in its taxonomy and add 1–2 trait statements. Convert it to OWL and natural language, then open the OWL file in Protégé to explore its structure.
+
+
+# Let's Write Some Descriptions!
+
+**Exercise:** Write a description of your favourite species — fill in its taxonomy and add 1–2 trait statements. Convert it to OWL and natural language, then open the OWL file in Protégé to explore its structure.
+
+
+**Example description — Scarabaeus (Madagascar)**
+Based on [doi.org/10.3897/BDJ.12.e121562](https://doi.org/10.3897/BDJ.12.e121562) — download and paste into your project:
+[`scarabaeus_madagascar.yphs`](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/examples/Scarabaeus/phenotypes/scarabaeus_madagascar.yphs)
+
+
+**Ontology term lookup tables:**
+
+| Terms | Table |
+|-------|-------|
+| Qualities (PATO) | [pato-qualities/table.html](https://sergeitarasov.github.io/insectKG100/ontologies/pato-qualities/table.html) |
+| Insect anatomy (AISM + COLAO) | [aism-terms/table.html](https://sergeitarasov.github.io/insectKG100/ontologies/aism-terms/table.html) |

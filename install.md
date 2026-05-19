@@ -52,7 +52,7 @@ This section walks you through creating a minimal working project and running yo
 
 1. In the Phenoscript side panel, click **Create New Project**.
 2. A file dialog will open — select the **parent directory** where you want the project folder to be created (not the folder itself).
-3. Enter a project name following this convention: `lastname-TaxonGroup`, e.g., `jsmith-Carabidae` or `tarasov-Scarabaeinae`. Consistent naming makes it easier to share and identify projects.
+3. Enter a project name following this convention: `initiallastname-TaxonGroup` (first initial + last name), e.g., `jsmith-Carabidae` for J. Smith. Consistent naming makes it easier to share and identify projects.
 
 ### Step 2 — Configure the Project
 
@@ -60,18 +60,18 @@ After the project is created, VS Code will automatically open the **`phs-config.
 
 - Which ontologies are imported (anatomy, phenotype, taxonomy, etc.)
 - Your name ORCID identifier (for provenance)
-- The project name
+- The tentative project name
 
 For most users, the **default settings are appropriate for insects** and do not need to be changed. Fill in only:
 
 - `Your Name: https://orcid.org/0000-0000-0000-0000` — your name and ORCID ID (e.g., `0000-0001-2345-6789`). Get one free at [orcid.org](https://orcid.org) if you don't have one.
 - `projectName` — a short descriptive name for the project.
 
-### Step 3 — Write Your First Description
 
-Open the file **`example.phs`** in your project — this is where trait descriptions are written. It contains a working example you can modify and run.
+### Step 3 — Run the Conversion
 
-### Step 4 — Run the Conversion
+Open the file **`example.phs`** in your project — this is where trait descriptions are written. It contains a working example you can modify and run. We will try to convert it first.
+
 
 1. Make sure **Docker Desktop is running** in the background.
 2. In the Phenoscript panel, click **Convert to OWL + Text**.
@@ -84,7 +84,11 @@ Open the file **`example.phs`** in your project — this is where trait descript
 
 ---
 
-## Main Features
+## Play witth Main Features of the Phenoscript package
+
+### Term Snippets
+
+As you type, all available ontology terms appear as autocomplete suggestions in a pop-up menu. Select a term to insert it.
 
 ### Ontology Term Info
 
@@ -100,10 +104,10 @@ Right-click the active `.yphs` file and select **YPHS → PHS** to expand all YA
 
 ---
 
-## Converter Outputs
+## Output files you get
 
 | Output | Folder | Description |
 |--------|--------|-------------|
-| **OWL ABox** | `output/owl_init/` | Machine-readable knowledge graph — the core semantic output for reasoning and SPARQL querying |
-| **Natural language text** | `output/nl/` | HTML and Markdown descriptions auto-generated from your traits, enriched with GBIF taxonomy |
+| **OWL ABox** | `output/owl_init/` | Machine-readable knowledge graph — the core semantic output for reasoning and SPARQL querying. Explore this file with Protege software. |
+| **Natural language text** | `output/nl/` | HTML and Markdown descriptions auto-generated from your traits, enriched with GBIF taxonomy. You can open it in Browser. |
 | **SHACL report** | `output/log-shacl/` | SHACL (Shapes Constraint Language) validates the ABox against a set of structural rules and flags missing required fields or errors |
