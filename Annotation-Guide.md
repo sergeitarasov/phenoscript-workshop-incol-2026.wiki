@@ -14,7 +14,7 @@ The main strategy is to identify the specific anatomical structure on the insect
 - **quality**: describes an intrinsic feature of an entity (*e.g.*, red, curved, length, diameter, presence). Qualities are of two types: 
 
   - ***value***: observable values like "red" or "diameter", typically associated with an entity via `has_characteristic` (=`bearer_of`);
-  - ***relational qualities***: qualities that express a relationship between two entities, such as "distal to" or "fused with";
+  - ***relational quality***: qualities that express a relationship between two entities, such as "distal to" or "fused with";
 
 - **relationship**: defines relationships between an entity and a quality or another entity (*e.g.*, `part_of`, `has_characteristic`, `encircles`). Different relationships are used to describe how qualities associate with entities.
 
