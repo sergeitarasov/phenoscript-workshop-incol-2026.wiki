@@ -9,34 +9,40 @@ This guide explains the best practice to write phenotypic statements in Phenoscr
 
 The main strategy is to identify the specific anatomical structure on the insect body that you want to describe, and then assign the appropriate quality or characteristic to it. Descriptions involve three major ontology objects:
 
-- **entity**: something that exists and can be referred to as a distinct thing. In Phenoscript we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
+- **entity**: something that exists and can be referred to as a distinct thing. In Phenoscript we can use both material (*e.g.*, the protibia, the anterior region) or immaterial (*e.g.*, an anatomical line, a body axis).
 
-- **quality**: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter, presence). Qualities are of two types: 
+- **quality**: describes an intrinsic feature of an entity (*e.g.*, red, curved, length, diameter, presence). Qualities are of two types: 
 
-  - ***value***: observable values like "curved" or "red", typically associated with an entity via `has_characeristic` (=`bearer_of`);
+  - ***value***: observable values like "red" or "diameter", typically associated with an entity via `has_characteristic` (=`bearer_of`);
   - ***relational qualities***: qualities that express a relationship between two entities, such as "distal to" or "fused with";
-  - **relationship**: defines relationships between an entity and a quality or another entity (*e.g.*, `part_of`, `has_characteristic`, `encircles`). Different relationships are used to describe how qualities associate with entities.
+
+- **relationship**: defines relationships between an entity and a quality or another entity (*e.g.*, `part_of`, `has_characteristic`, `encircles`). Different relationships are used to describe how qualities associate with entities.
 
 --------------------------------------------------------------
 
-Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a relationship. At minimum, Phenoscript requires composition involving at least two entities forming complete statements:
+Phenotypic statements are built as triplets (or combinations of triplets) connecting an entity to another entity or a quality through a relationship. At minimum, Phenoscript requires composition involving at least two entities forming complete statements:
 
-- **Simple composition**: `this > protibia;` (stating that protibia is part of this)
-- **Composition with quality**: `this > protibia >> pato-present;` (stating that the protibia exists)
+- **Simple composition**: `this > aism-protibia;` (stating that protibia is part of the organism)
+
+```mermaid
+graph LR
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    linkStyle default stroke:#0077be
+```
+
+- **Composition with quality**: `this > protibia >> pato-present;` (stating that the protibia is present as part of the organism)
+
+```mermaid
+graph LR
+    A["this"] -- .bfo-has_part --> B["aism-protibia" --> C["pato-present"]]
+    linkStyle default stroke:#0077be
+```
+
 - **Complete EQ statement**: `this > protibia >> pato-red;` (stating that the protibia is red)
 
 ```mermaid
 graph LR
-    A["some entity"] -- some property --> B["some entity/quality"]
-    linkStyle default stroke:#0077be
-```
-
-Triplets can be combined into longer statements:
-
-```mermaid
-graph LR
-    A["some entity"] -- some property --> B["some entity"]
-    B -- some property --> C["some entity/quality"]
+    A["this"] -- .bfo-has_part --> B["aism-protibia" --> C["pato-red"]]
     linkStyle default stroke:#0077be
 ```
 
@@ -74,7 +80,7 @@ Also note that, after the first time you state the presence of that specific str
 
 ## Making Entities
 
-In reality, most anatomical entities are postcompositional and frequently require combining spatial terms from the Biospatial Ontology (BSPO) to create precise descriptions of body structures.
+In reality, most anatomical entities are postcompositional, *i.e.*, frequently require combining spatial terms from the Biospatial Ontology (BSPO) to create precise descriptions of body structures.
 
 ### Spatial terms for main body parts:
 - anterior region/margin
@@ -96,7 +102,7 @@ And their combinations: antero-lateral, antero-medial region/margin, etc.
 
 And their combinations: antero-proximal region/margin, etc.
 
-**Important:** Do not use alternative terms such as basal or apical.
+***Important:*** Do not use alternative terms such as basal or apical.
 
 ### Composition rules:
 
@@ -104,12 +110,14 @@ Each anatomical entity should be composed with **at most one spatial term** to d
 
 **Correct:**
 ```py
+# Anterior region of head is red
 insect_head > anterior_region >> red;
 aism-protibia > bspo-antero-lateral_region >> red;
 ```
 
 **Incorrect (avoid stacking spatial terms):**
 ```py
+# Anterior region of head is red
 insect_head > anterior_region > lateral_region >> red;
 ```
 
