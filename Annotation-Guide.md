@@ -7,7 +7,7 @@ This guide explains the best practice to write phenotypic statements in Phenoscr
 
 -------------
 
-The main strategy is to identify the specific anatomical structure on the insect body that you want to describe, and then assign the appropriate quality or characteristic to it. Descriptions involve three major ontology objects:
+Descriptions involve three major ontology objects:
 
 - **entity**: something that exists and can be referred to as a distinct thing. In Phenoscript we can use both material (*e.g.*, the protibia, the anterior region) or immaterial (*e.g.*, an anatomical line, a body axis).
 
@@ -20,7 +20,9 @@ The main strategy is to identify the specific anatomical structure on the insect
 
 --------------------------------------------------------------
 
-Phenotypic statements are built as triplets (or combinations of triplets) connecting an entity to another entity or a quality through a relationship. At minimum, Phenoscript requires composition involving at least two entities forming complete statements:
+The main strategy is to identify the specific anatomical structure on the insect body that you want to describe, and then assign the appropriate quality or characteristic to it. 
+
+Phenotypic statements are built as **triplets** (or combinations of triplets) connecting an entity to another entity or a quality through a relationship. At minimum, Phenoscript requires composition involving at least two entities forming complete statements:
 
 - **Simple composition**: `this > aism-protibia;` (stating that protibia is part of the organism)
 
