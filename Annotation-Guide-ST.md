@@ -1,6 +1,15 @@
 
 # Annotation Guide
 
+[
+
+    Better use the full code block where possible as:
+
+```py
+
+```
+]
+
 ## Introduction
 
 [
@@ -34,7 +43,7 @@ qualities that represent observable values (e.g. "curved", "red").   relational 
 
 Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a property:
 [
-Phenoscript requires composition of entities at least two:
+Phenoscript requires composition of entities at least two: Triples
   Entity compsition alone: this > protibia;
   The same: this > protibia >> pato-present;
 
@@ -97,10 +106,10 @@ Also note that, after the first time you state the presence of that specific str
 
 [
     Make a general title
-# Making Entititirs
+# Making Entities
 then describe that in relálity most entities are postcompositional and friequntly require using spatial terms from BSPO
 
-Use only this terms for main body axes:
+Use only this terms for main body parts:
 
 anterior region/margin
 posterior region/margin
