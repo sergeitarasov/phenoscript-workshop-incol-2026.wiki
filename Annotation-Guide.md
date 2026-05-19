@@ -197,20 +197,25 @@ For structures occurring in series, you may want to state their exact number. Th
 
 `this > aism-protarsus > aism-protarsomere .has_element_count 5;`
 
+### 9. Comparison between different specimens
 
-### 9. Other useful statements
+You many want to compare traits between different specimens. For example, saying that the protibia of specimen 1 is longer than protibia of specimen 2:
+
+`this > aism-protarsus > aism-protarsomere .has_element_count 5;`
+
+### 10. Other useful statements
 
 Other statements that can be useful in species descriptions involve other object properties and qualities.
 
 ***Example 1***. To say that the head has a cuticular groove along its posterior margin, you may use the property `coincident_with`:
 
-`this > aism-insect_head:id-56sh72 > aism-cuticular_groove .ro-coincident_with bspo-posterior_margin < aism-insect_head:id-56sh72;`
+`this > aism-insect_head:id-56bc72 > aism-cuticular_groove .ro-coincident_with bspo-posterior_margin < aism-insect_head:id-56bc72;`
 
 -------------
 
 ***Example 2***. To say that a cuticular_tubercle is placed medially (=closer to the sagittal plane) with respect to the eye, you will use the `medial_to` (make sure to use the object property `aism-medial_to` and not the quality `pato-medial_to`!):
 
-`this > aism-insect_head:id-2094sx > aism-cuticular_tubercle .aism-medial_to aism-eye_cuticle < aism-insect_head:id-2094sx;`
+`this > aism-insect_head:id-2094aa > aism-cuticular_tubercle .aism-medial_to aism-eye_cuticle < aism-insect_head:id-2094aa;`
 
 -------------
 
