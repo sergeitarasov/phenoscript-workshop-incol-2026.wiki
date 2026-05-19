@@ -34,7 +34,14 @@ qualities that represent observable values (e.g. "curved", "red").   relational 
 
 Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a property:
 [
-  Entity
+Phenoscript requires composition of entities at least two:
+  Entity compsition alone: this > protibia;
+  The same: this > protibia >> pato-present;
+
+And EQ: 
+this > protibia >> red;
+
+
 ]
 
 ```mermaid
@@ -88,7 +95,50 @@ Also note that, after the first time you state the presence of that specific str
 
 
 
+[
+    Make a general title
+# Making Entititirs
+then describe that in relálity most entities are postcompositional and friequntly require using spatial terms from BSPO
 
+Use only this terms for main body axes:
+
+anterior region/margin
+posterior region/margin
+lateral
+medial
+dorsal 
+ventral
+
+and their combinations
+antero-lateral; antero-medial region/margin.
+
+For appendages:
+
+anterior region/margin
+posterior region/margin
+dorsal 
+ventral
+proximal 
+distal
+
+and their combinations
+antero-proximal region/margin
+
+Do not use others like basal/apical.
+
+Important each anatomical entity might be composed with one spatial term:
+
+insect_head > anterior_region >> red;
+
+Incorrect: 
+
+insect_head > anterior_region > lateral_region >> red;
+
+Correct:
+
+insect_head > antero-lateral_region >> red;
+
+]
 
 ## Positional terminology
 
@@ -251,6 +301,9 @@ You may then want to specify the degree of fusion of the spur to the tibia (for 
 
 
 ## Post-composition
+[
+    I suggest place it at  the beginning when talking about entities but before qualitites.
+]
 
 Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
 
@@ -284,6 +337,10 @@ In taxonomic descriptions, it is often needed to describe traits referring to th
 
 
 ## Numbering of serial structures
+
+[
+    Mention also one medial teeth
+]
 
 Some structures with the same developmental origin are often repeated in series along body axes, for example some cuticular spines on the dorsal margin of a leg, some hairs along the midline of the prothorax, or some teeth on the anterior margin of the head.
 
