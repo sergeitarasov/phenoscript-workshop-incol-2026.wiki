@@ -34,7 +34,8 @@ graph LR
 
 ```mermaid
 graph LR
-    A["this"] -- .bfo-has_part --> B["aism-protibia" --> C["pato-present"]]
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    B -- .ro-has_characteristic --> C["pato-present"]
     linkStyle default stroke:#0077be
 ```
 
@@ -42,7 +43,8 @@ graph LR
 
 ```mermaid
 graph LR
-    A["this"] -- .bfo-has_part --> B["aism-protibia" --> C["pato-red"]]
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    B -- .ro-has_characteristic --> C["pato-red"]
     linkStyle default stroke:#0077be
 ```
 
@@ -61,28 +63,36 @@ The prefixes are provided automatically by the snippets in the dropdown menu, so
 
 --------------------------------------------------------------
 
-Don't forget that the described specimen, to which all statements refer, can be referred to as `this`. For exmaple, to say that the insect is red, you can simply write:
+Don't forget that the described organism, to which all statements refer, can be referred to as `this`. For example, to say that the insect is red, you can simply write:
 
 `this .ro-has_characteristic pato-red;`
 
 
-Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu). You will need to use this tag every time you are referring to that same structure throughout the description. For example, to state that the protibia is red and has a dorsal margin:
+Moreover, if you want to mention the same individual structure (*e.g.*, exactly the same protibia) more than once within your description, you need to label it with a unique hexadecimal id-tag (generated automatically through the snippets dropdown menu by starting to type ":id" and pressing enter). You will need to use this tag every time you are referring to that same structure throughout the description. For example:
 
 ```py
-this > aism-protibia:id-1954fa .ro-has_characteristic pato-red;
-aism-protibia:id-1954fa .bfo-has_part bspo-dorsal_margin;
+# Head red and with antenna
+this > aism-insect_head:id-1954fa .ro-has_characteristic pato-red;
+aism-insect_head:id-1954fa .bfo-has_part aism-antenna;
 ```
 
 Also note that, after the first time you state the presence of that specific structure, you do not need to state again that the structure is `part_of this` in the following statements about it. The existence of that structure has already been encoded the first time you declared it.
 
 
-
-
 ## Making Entities
 
-In reality, most anatomical entities are postcompositional, *i.e.*, frequently require combining spatial terms from the Biospatial Ontology (BSPO) to create precise descriptions of body structures.
+### Positional terminology
 
-### Spatial terms for main body parts:
+Positional terms must consistently refer to the main insect body axes and not the relative axis of each structure.
+
+<img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg" alt="Position 1" width="700" />
+
+In some cases, the positional conventions adopted in the anatomy ontologies (and therefore in Phenoscript) may be counterintuitive for taxonomists used to traditional taxon-specific terms. For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below). However, in order to guarantee a consistent description of morphology across different insect families and orders the anatomically consistent positional conventions used in the ontologies must be utilized.
+
+<img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="700" />
+
+
+#### Spatial terms for main body parts:
 - anterior region/margin
 - posterior region/margin
 - lateral
@@ -92,7 +102,7 @@ In reality, most anatomical entities are postcompositional, *i.e.*, frequently r
 
 And their combinations: antero-lateral, antero-medial region/margin, etc.
 
-### Spatial terms for appendages:
+#### Spatial terms for appendages:
 - anterior region/margin
 - posterior region/margin
 - dorsal 
@@ -104,56 +114,53 @@ And their combinations: antero-proximal region/margin, etc.
 
 ***Important:*** Do not use alternative terms such as basal or apical.
 
-### Composition rules:
+### Composition rules
+
+Most anatomical entities are postcompositional, *i.e.*, frequently require combining spatial terms from the Biospatial Ontology (BSPO) to create precise descriptions of body structures.
 
 Each anatomical entity should be composed with **at most one spatial term** to describe a region or margin:
 
-**Correct:**
+***Correct:***
 ```py
 # Anterior region of head is red
 insect_head > anterior_region >> red;
 aism-protibia > bspo-antero-lateral_region >> red;
 ```
 
-**Incorrect (avoid stacking spatial terms):**
+***Incorrect*** **(avoid stacking spatial terms):**
 ```py
 # Anterior region of head is red
 insect_head > anterior_region > lateral_region >> red;
 ```
 
-## Positional terminology
+Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example:
 
-Positional terms must consistently refer to the main insect body axes and not the relative axis of each structure.
+***Correct***
+```py
+# Protibia with spur
+this > aism-protibia > aism-cuticular_spur;
+```
 
-<img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg" alt="Position 1" width="700" />
+***Incorrect***
+```py
+# Protibia with spur
+this > aism-protibial_spur;
+```
 
-In some cases, the positional conventions adopted in the anatomy ontologies (and therefore in Phenoscript) may be counterintuitive for taxonomists used to traditional taxon-specific terms. However, it is important to remind that, in order to guarantee a consistent description of morphology across different insect families and orders, only the general positional conventions used in the ontologies must be utilized. 
+Similarly:
 
-For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below).
+***Correct***
+```py
+# Abdomen with 7 sternites
+this > aism-abdominal_sternite .has_element_count 7;
+```
 
-<img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="700" />
+***Incorrect***
+```py
+# Abdomen with 7 sternites
+this > aism-abdomen_with_7_sternites;
+```
 
-## Post-composition
-
-Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
-
-`this > aism-protibia > aism-cuticular_spur;`
-
-Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
-
-`this > aism-abdominal_sternite .has_element_count 7;`
-
-## Post-composition
-
-Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
-
-`this > aism-protibia > aism-cuticular_spur;`
-
-Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
-
-`this > aism-abdominal_sternite .has_element_count 7;`
-
---------------------------------------------------------------
 
 ## Main types of phenotypic statement
 
@@ -162,59 +169,96 @@ Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
 The property `has_part` (alias: **\>**) is used to state that an **entity** is part of another **entity**:
 
 ```py
+# Organism has head
 this > aism-insect_head;
 ```
 
 The reverse property is `part_of` (alias: **<**), which, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
-`aism-insect_head < this;`
+```py
+# Head is part of organism
+aism-insect_head < this;
+```
 
 
 ### 2. `has_characteristic` and `inheres_in`
 
-The relationship `has_characteristic` (alias: **>>**) is used to state that an **entity** is characterised by some **quality**. For example, to say that the head is red:
+The relationship `has_characteristic` (alias: **>>**) is used to state that an **entity** is characterised by some **quality**:
 
-`this > aism-insect_head >> pato-red;`
+```py
+# Head is red
+this > aism-insect_head >> pato-red;
+```
 
-The reverse relationship `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity. This relationship, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
+The reverse relationship `inheres_in` (alias: **<<**), which should also not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
-`pato-red << aism-insect_head < this;`
+```py
+# Red inheres in head
+pato-red << aism-insect_head < this;
+```
 
 
 ### 3. `encircles` and `encircled_by`
 
-The relationship `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are appendage sclerite (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example, you may want to say that the protibia has (=encircles) a seta:
+The relationship `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are **appendage sclerites** (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example:
 
-`this > aism-protibia -> aism-cuticular_seta;`
+```py
+# Protibia with seta
+this > aism-protibia -> aism-cuticular_seta;
+```
 
-The reverse relationship is `encircled_by` (alias: **<-**):
+The reverse relationship is `encircled_by` (alias: **<-**), which should also not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
-`aism-cuticular_seta <- aism-protibia < this;`
+```py
+# Seta is encircled by protibia
+aism-cuticular_seta <- aism-protibia < this;
+```
 
 
 ### 4. Presence and absence
 
-The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the qualities `present` or `absent`. For example, to say that the head has/lacks the antenna:
+The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the qualities `present` or `absent`. For example:
 
-`this > aism-insect_head > aism-antenna >> pato-present;` / `this > aism-insect_head > aism-antenna >> pato-absent;`
+```py
+# Antenna present
+this > aism-antenna >> pato-present;
+```
+Or
 
+```py
+# Antenna absent
+this > aism-antenna >> pato-absent;
+```
 
 We may also state the absence of a structure by saying that an entity does **not have part** another entity, which can be done by negating `has_part`. The same is possible for `encircles`.
 
-`this !> aism-antenna;`
+```py
+# Antenna absent
+this !> aism-antenna;
+```
 
-`aism-protibia !-> aism-cuticular-seta;`
+```py
+# Seta absent
+aism-protibia !-> aism-cuticular-seta;
+```
+
 
 ### 5. Relative comparison
 
-The relative comparison pattern is used to compare the extents of two qualities, *i.e.* if one is **larger than** or **smaller than** another. For this, we use the relationships `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
+The relative comparison pattern is used to compare the extents of two qualities, *i.e.*, if one is **larger than** or **smaller than** another. For this, we use the relationships `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
 
 `'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (larger than) 
-or `'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (smaller than)
+And
+`'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (smaller than)
 
-The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, then filling the different elements with the relevant entities and qualities. For example, to say that the length of the protibia is larger than the length of the protarsus (=the protibia is longer than the protarsus):
+The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, then filling the different elements with the relevant entities and qualities. For example:
 
-`this > aism-protibia >> pato-length |>| pato-length << aism-protarsus < this;`
+```py
+# Protibia longer than protarsus
+this > aism-protibia >> pato-length |>| pato-length << aism-protarsus < this;
+```
+
+literally meaning "length of the protibia is larger than length of the protarsus".
 
 
 ### 6. Relative measurements
@@ -235,13 +279,14 @@ The relative measurement pattern allows you to measure the quality of an entity 
  For example, to say that the length of the protibia is 3 times the length of the protarsus:
 
 ```py
+    # Protibia 3 times as long as protarsus
     #>>>YAML relative_measurement
     relative_measurement:
       .measured_trait:
         .entity: aism-protibia:id-010498
         .quality: pato-length
       .unit:
-        .entity: aism-protarsus:id-538y56
+        .entity: aism-protarsus:id-538e56
         .quality: pato-length
       .value: 3
     #<<<YAML
@@ -263,6 +308,7 @@ The absolute measurement pattern allows you to provide a measurement value of a 
 For example, to say that the body length of an insect is 21.5 mm:
 
 ```py
+    # Body length: 21.5 mm
     #>>>YAML absolute_measurement
     absolute_measurement:
         .measured_entity: this
@@ -274,88 +320,141 @@ For example, to say that the body length of an insect is 21.5 mm:
 
 ### 8. Element count
 
-For structures occurring in series, you may want to state their exact number. This can be done with the `has_element_count` property. For example, to say that the protarsus has 5 protarsomeres:
+For structures occurring in series, you may want to state their exact number. This can be done with the `has_element_count` relationship. For example:
 
-`this > aism-protarsus > aism-protarsomere .has_element_count 5;`
+```py
+# Protarsus with 5 protarsomeres
+this > aism-protarsus > aism-protarsomere .phs-has_element_count 5;
+```
 
+### 9. Comparison between different organisms
 
-### 9. Other useful statements
+You may want to compare traits of an organism with that of another organism. To do this, you need to use the `linksTraits = True` command within the `DATA` block and the `exclude` command in the `TRAITS block`. For example, to say that the protibia of species 1 is longer than protibia of species 2:
 
-Other statements that can be useful in species descriptions involve other object relationships and qualities.
+```py
+# Species 1
+OTU = {
+  DATA = {
+    uberon-male_organism:id-1[linksTraits = True] .rdfs-label 'Helictopleurus sicardi';
+  }
 
-***Example 1***. To say that the head has a cuticular groove along its posterior margin, you may use the relationship `coincident_with`:
+  TRAITS = {
+    uberon-male_organism:id-1 > aism-protibia >> pato-length:id-1L |>| pato-length:id-2L[exclude = True]; 
+  }
+}
 
-`this > aism-insect_head:id-56sh72 > aism-cuticular_groove .ro-coincident_with bspo-posterior_margin < aism-insect_head:id-56sh72;`
+# Species 2
+OTU = {
+  DATA = {
+    uberon-male_organism:id-2[linksTraits = True] .rdfs-label 'Helictopleurus quadripunctatus';
+  }
+
+  TRAITS = {
+    uberon-male_organism:id-2 > aism-protibia >> pato-length:id-2L |<| pato-length:id-1L[exclude = True];
+  }
+}
+```
+
+### 10. Other useful statements
+
+Other relationships and qualities useful in species descriptions:
+
+***Example 1***. To say that the head has a cuticular groove along its posterior margin, you can use the relationship `coincident_with`:
+
+```py
+# Head grooved along posterior margin
+this > aism-insect_head:id-56cc72 > aism-cuticular_groove .ro-coincident_with bspo-posterior_margin < aism-insect_head:id-56cc72;
+```
 
 -------------
 
 ***Example 2***. To say that a cuticular_tubercle is placed medially (=closer to the sagittal plane) with respect to the eye, you will use the `medial_to` (make sure to use the object relationship `aism-medial_to` and not the quality `pato-medial_to`!):
 
-`this > aism-insect_head:id-2094sx > aism-cuticular_tubercle .aism-medial_to aism-eye_cuticle < aism-insect_head:id-2094sx;`
+```py
+# Head with tubercle placed medially to eye
+this > aism-insect_head:id-2094bf > aism-cuticular_tubercle .aism-medial_to aism-eye_cuticle < aism-insect_head:id-2094bf;
+```
 
 -------------
 
-***Example 3***. Other statements may require the combined use of qualities and object relationships. For example, if you want to say that the protibial spur is fused with the protibia, you will need to use the relational quality `fused_with` and the relationship `towards`:
+***Example 3***. If you want to say that the protibial spur is fused with the protibia, you will need to use both the **relational quality** `fused_with` and the **relationship** `towards`:
 
-`this > aism-protibia:id-296644 > aism-cuticular_spur pato-fused_with:id-748ca8 .ro-towards aism-protibia:id-296644;`
+```py
+# Protibial spur fused with protibia
+this > aism-protibia:id-296644 > aism-cuticular_spur pato-fused_with:id-748ca8 .ro-towards aism-protibia:id-296644;
+```
 
-You may then want to specify the degree of fusion of the spur to the tibia (for example, strongly fused). In this case, the quality `fused_to` is further specified as `increased_magnitude` through the relationship `has_modifier`:
+You may then want to specify the degree of fusion of the spur to the tibia (for example, completely/strongly fused). In this case, the quality `fused_to` is further specified as `increased_magnitude` through the relationship `has_modifier`:
 
-`pato-fused_with:id-748ca8 .ro-has_modifier pato-increased_magnitude;`
-
+```py
+# Protibia and spur completely fused
+pato-fused_with:id-748ca8 .ro-has_modifier pato-increased_magnitude;
+```
 ## Body regions and margins
 
 To describe specific parts of an anatomical structure, the term "region" (`bspo-anatomical_region` and its derivatives) must be used. Do not use `anatomical_side`, `anatomical_surface`, or other variants. Similarly, the term "margin" (`bspo-anatomical_margin` and its derivatives) must be used to refer to the flat surface that delimit the boundary of a surface. Do not use `anatomical_boundary` or other variants.
 
-All combinations of positional terms referred to anatomical region and margin are present in the ontology (*e.g.*, `bspo-ventro-distal_region`, `bspo-dorso-medial_margin`, etc.). **Do not post-compose region nor margin!** For example:
-
-`aism-protibia > bspo-ventral_region > bspo-distal_region;` must be avoided, with the correct form being
-
-`aism-protibia > bspo-ventro-distal_region;`
+All combinations of positional terms referred to anatomical region and margin are present in the ontologies (*e.g.*, `ventro-distal_region`, `dorso-medial_margin`, etc.). Once again, remember **not to postcompose regions nor margins**.
 
 ## Punctuation and setation
 
 In taxonomic descriptions, it is often needed to describe traits referring to the presence of an unspecified number of structures of the same kind, like punctuation, setation, etc. While the simplest way could be using qualities such as `punctate` or `setose`, these terms do not allow to characterize punctures and setae in further detail. For this reason, it is recommended to use `anatomical_collection` and, for a linear assemblage of structures, its derivative `anatomical_row`. The property `has_member` must be used when assigning entities to an anatomical collection.
 
-***Example 1***. Head with simple setigerous punctures:
+***Example 1***:
 
-`this > aism-insect_head > uberon-anatomical_collection .has_member aism-simple_setigerous_cuticular_puncture;`
+```py
+# Head with simple setigerous punctures
+this > aism-insect_head > uberon-anatomical_collection .has_member aism-simple_setigerous_cuticular_puncture;
+```
 
-***Example 2***. Posterior margin of head with a row of setae:
-
-`this > aism-insect_head > bspo-posterior_margin > uberon-anatomical_row .has_member aism-cuticular_seta;`
+***Example 2***:
+```py
+#Posterior margin of head with a row of setae
+this > aism-insect_head > bspo-posterior_margin > uberon-anatomical_row .has_member aism-cuticular_seta;
+```
 
 
 ## Numbering of serial structures
 
 Some structures with the same developmental origin are often repeated in series along body axes, for example some cuticular spines on the dorsal margin of a leg, some hairs along the midline of the prothorax, or some teeth on the anterior or medial margin of the head.
 
-If we are not interested in referring to some specific element of the series, `uberon-anatomical_collection` can be used (see below). However, when we want to further specify some characteristics of single serial elements, we need to refer to their relative position within the series using the `aism-serial_position_id_X` **quality**. 
+If we are not interested in referring to some specific element of the series, `has_element_count` or `uberon-anatomical_collection` can be used (see above). However, when we want to further specify some characteristics of single serial elements, we need to refer to their relative position within the series using the `aism-serial_position_id_X` **quality**. 
 
-***Example 1***. Dorsal margin of protibia with 3 cuticular teeth:
+***Example 1***:
 
 ```py
+# Dorsal margin of protibia with 4 cuticular teeth
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_1;
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_2;
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_3;
+this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_4;
 ```
 
 --------------
 
 If the series of structures is present in two specular copies on the left and right body sides, it is not necessary to state the presence of both left and right copies. The structure must simply be qualified as `pato-bilaterally_paired`:
 
-***Example 2***. Anterior margin of clypeus with four teeth (assuming there are two pairs of specular teeth):
+***Example 2***. Anterior clypeal margin with two pairs of specular teeth:
 
 ```py
+# Anterior clypeal margin with four teeth
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if, on each side, tooth 1 is medial to tooth 2: 
 
 ```py
+# Anterior clypeal margin with 4 teeth, teeth 1 medial to teeth 2
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-9e09d9 >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-1f5b66 >> (aism-serial_position_id_2, pato-bilaterally_paired);
 aism-cuticular_tooth:id-9e09d9 .aism-medial_to aism-cuticular_tooth:id-1f5b66;
+```
+
+In the case of a single medial tooth, the quality `unpaired` must be specified and you do not need to number it:
+
+```py
+# Anterior clypeal margin with a single tooth
+this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> pato-unpaired;
 ```
 
 The chosen order of numbering (what element has `id_1` and so on) will depend on conventions used within each taxon, which should be adopted consistently among authors describing species within that group.
