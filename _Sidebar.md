@@ -6,8 +6,8 @@
 
 **Using Phenoscript**
 
-- [Installation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/install)
-- [Phenoscript Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Introduction-to-Phenoscript)
+- [Phenoscript Installation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/install)
+- [Phenoscript Language Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Introduction-to-Phenoscript)
 
 
 **Ontology Terms Lookup**
