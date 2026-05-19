@@ -76,7 +76,7 @@ this > aism-insect_head:id-1954fa .ro-has_characteristic pato-red;
 aism-insect_head:id-1954fa .bfo-has_part aism-antenna;
 ```
 
-Also note that, after the first time you state the presence of that specific structure, you do not need to state again that the structure is `part_of this` in the following statements about it. The existence of that structure has already been encoded the first time you declared it.
+After tagging a structure, you do not need to state again that the structure belongs to `this` in the following statements about it, as its existence was already declared once.
 
 
 ## Making Entities
