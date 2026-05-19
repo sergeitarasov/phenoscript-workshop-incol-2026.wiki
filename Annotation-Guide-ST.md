@@ -1,57 +1,29 @@
 
 # Annotation Guide
 
-[
-
-    Better use the full code block where possible as:
-
-```py
-
-```
-]
-
 ## Introduction
 
-[
-  - mention EQ syntax as a ground for all phenotypic statemtns with ontologies
-  - mention it's based on previous works e.g., https://wiki.phenoscape.org/wiki/Guide_to_Character_Annotation
-  ]
+This guide explains the best practice to write phenotypic statements in Phenoscript. Phenoscript uses Entity-Quality (EQ) syntax as the foundation for all phenotypic statements, allowing precise description of morphological traits through ontologies. This approach builds upon previous standardized frameworks, such as those documented in the [Phenoscape Character Annotation Guide](https://wiki.phenoscape.org/wiki/Guide_to_Character_Annotation). It provides explanation of main character patterns and how to use positional and anatomical terminology in the most proper and consistent way.
 
+-------------
 
-This guide explains the best practice to write phenotypic statements in Phenoscript. It provides explanation of main character patterns and how to use positional and anatomical terminology in the most proper and consistent way.
+The main strategy is to identify the specific anatomical structure on the insect body that you want to describe, and then assign the appropriate quality or characteristic to it. Descriptions involve three major ontology objects:
 
-Descriptions involve three major ontology objects:
+- **entity**: something that exists and can be referred to as a distinct thing. In Phenoscript we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
 
-[
-  I would say here in simlier words: main strategy is to find the structure on insect body one wants to describe and then assign a necessary quality to it.
-]
+- **quality**: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter, presence). Qualities are of two types: 
 
-
-- **entity** [or anatomical anatity, an anatomical location on body/organism]: something that exists and can be referred to as a distinct thing. In Phenoscipt we can use both material (*e.g.*, the insect head, the protibia, the antero-ventral region) or immaterial (*e.g.*, an anatomical line, a body axis).
-
-- **quality**: describes an intrinsic feature of an entity (*e.g.*, red, rounded, length, diameter, presence). 
-[Mention that qualities are of two types: value and relational. Vakue bearing qualities are notmally related to an enityt via >>
-. Relational need two entities.
-
-qualities that represent observable values (e.g. "curved", "red").   relational qualities — qualities that express a relationship between two entities (e.g. "distal to", "fused with"). T
-  ]
-
-- **property** [better to say RELATIONSHIP]: defines relationships between an entity and a quality or another entity (*e.g.*, part of, has characteristic, parallel to).
-[Different raltionship are need to describe how qualities assscoaite with entities]
+  - ***value***: observable values like "curved" or "red", typically associated with an entity via `has_characeristic` (=`bearer_of`);
+  - ***relational qualities***: qualities that express a relationship between two entities, such as "distal to" or "fused with";
+  - **relationship**: defines relationships between an entity and a quality or another entity (*e.g.*, `part_of`, `has_characteristic`, `encircles`). Different relationships are used to describe how qualities associate with entities.
 
 --------------------------------------------------------------
 
-Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a property:
-[
-Phenoscript requires composition of entities at least two: Triples
-  Entity compsition alone: this > protibia;
-  The same: this > protibia >> pato-present;
+Phenotypic statements are built as triplets connecting an entity to another entity or a quality through a relationship. At minimum, Phenoscript requires composition involving at least two entities forming complete statements:
 
-And EQ: 
-this > protibia >> red;
-
-
-]
+- **Simple composition**: `this > protibia;` (stating that protibia is part of this)
+- **Composition with quality**: `this > protibia >> pato-present;` (stating that the protibia exists)
+- **Complete EQ statement**: `this > protibia >> pato-red;` (stating that the protibia is red)
 
 ```mermaid
 graph LR
@@ -70,20 +42,16 @@ graph LR
 
 --------------------------------------------------------------
 
-[I do intro to what is below. Summarize it as a table better.]
+## Syntax and notation
 
-In Phenoscript, each object is written with a prefix referring to the ontology from which it comes from. No worries, the prefix is provided automatically by the snippets in the dropdown menu! For example:
+| Element | Description | Example |
+|---------|-------------|----------|
+| **Entity** | Objects written with an ontology prefix | `aism-protibia`, `bspo-anatomical_line` |
+| **Quality** | Characteristics written with ontology prefix | `pato-red`, `pato-length` |
+| **Relationship** | Written with a period prefix and ontology prefix | `.ro-adjacent_to`, `.phs-has_element_count` |
+| **Statement closure** | Each statement must end with a semicolon | `aism-protibia .ro-has_characteristic pato-red;` |
 
-`aism-protibia`, `bspo-anatomical_line`, `pato-red`
-
-
-Properties are written by adding a period:
-
-`.ro-adjacent_to`, `.phs-has_element_count`
-
-and each statement must be closed by a semicolon. For example, the statement "protibia is red" would be:
-
-`aism-protibia .ro-has_characteristic pato-red;`
+The prefixes are provided automatically by the snippets in the dropdown menu, so you don't need to remember them!
 
 --------------------------------------------------------------
 
@@ -104,50 +72,46 @@ Also note that, after the first time you state the presence of that specific str
 
 
 
-[
-    Make a general title
-# Making Entities
-then describe that in relálity most entities are postcompositional and friequntly require using spatial terms from BSPO
+## Making Entities
 
-Use only this terms for main body parts:
+In reality, most anatomical entities are postcompositional and frequently require combining spatial terms from the Biospatial Ontology (BSPO) to create precise descriptions of body structures.
 
-anterior region/margin
-posterior region/margin
-lateral
-medial
-dorsal 
-ventral
+### Spatial terms for main body parts:
+- anterior region/margin
+- posterior region/margin
+- lateral
+- medial
+- dorsal 
+- ventral
 
-and their combinations
-antero-lateral; antero-medial region/margin.
+And their combinations: antero-lateral, antero-medial region/margin, etc.
 
-For appendages:
+### Spatial terms for appendages:
+- anterior region/margin
+- posterior region/margin
+- dorsal 
+- ventral
+- proximal 
+- distal
 
-anterior region/margin
-posterior region/margin
-dorsal 
-ventral
-proximal 
-distal
+And their combinations: antero-proximal region/margin, etc.
 
-and their combinations
-antero-proximal region/margin
+**Important:** Do not use alternative terms such as basal or apical.
 
-Do not use others like basal/apical.
+### Composition rules:
 
-Important each anatomical entity might be composed with one spatial term:
+Each anatomical entity should be composed with **at most one spatial term** to describe a region or margin:
 
+**Correct:**
+```py
 insect_head > anterior_region >> red;
+aism-protibia > bspo-antero-lateral_region >> red;
+```
 
-Incorrect: 
-
+**Incorrect (avoid stacking spatial terms):**
+```py
 insect_head > anterior_region > lateral_region >> red;
-
-Correct:
-
-insect_head > antero-lateral_region >> red;
-
-]
+```
 
 ## Positional terminology
 
@@ -160,6 +124,28 @@ In some cases, the positional conventions adopted in the anatomy ontologies (and
 For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below).
 
 <img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="700" />
+
+## Post-composition
+
+Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
+
+`this > aism-protibia > aism-cuticular_spur;`
+
+Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
+
+`this > aism-abdominal_sternite .has_element_count 7;`
+
+## Post-composition
+
+Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
+
+`this > aism-protibia > aism-cuticular_spur;`
+
+Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
+
+`this > aism-abdominal_sternite .has_element_count 7;`
+
+--------------------------------------------------------------
 
 ## Main types of phenotypic statement
 
@@ -178,22 +164,22 @@ The reverse property is `part_of` (alias: **<**), which, however, should not be 
 
 ### 2. `has_characteristic` and `inheres_in`
 
-The property `has_characteristic` (alias: **>>**) is used to state that an **entity** is characterised by some **quality**. For example, to say that the head is red:
+The relationship `has_characteristic` (alias: **>>**) is used to state that an **entity** is characterised by some **quality**. For example, to say that the head is red:
 
 `this > aism-insect_head >> pato-red;`
 
-The reverse property `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity. This property, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
+The reverse relationship `inheres_in` (alias: **<<**) can also be used to state that a quality inheres in some entity. This relationship, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
 `pato-red << aism-insect_head < this;`
 
 
 ### 3. `encircles` and `encircled_by`
 
-The property `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are appendage sclerite (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example, you may want to say that the protibia has (=encircles) a seta:
+The relationship `encircles` (alias: **->**) is used instead of has part when referring to ring sclerites that are connected to other ring sclerites via a conjunctiva. Common cases in species descriptions are appendage sclerite (tarsus, tibia, femur, antennomeres, etc.), as well as **setae**, which technically are separate sclerites articulated to other sclerites. For example, you may want to say that the protibia has (=encircles) a seta:
 
 `this > aism-protibia -> aism-cuticular_seta;`
 
-The reverse property is `encircled_by` (alias: **<-**):
+The reverse relationship is `encircled_by` (alias: **<-**):
 
 `aism-cuticular_seta <- aism-protibia < this;`
 
@@ -213,20 +199,19 @@ We may also state the absence of a structure by saying that an entity does **not
 
 ### 5. Relative comparison
 
-The relative comparison pattern is used to compare the extents of two qualities, *i.e.* if one is **larger than** or **smaller than** another. For this, we use the properties `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
+The relative comparison pattern is used to compare the extents of two qualities, *i.e.* if one is **larger than** or **smaller than** another. For this, we use the relationships `increased_in_magnitude_relative_to` (alias: **|>|**) and `decreased_in_magnitude_relative_to` (alias: **|<|**), respectively. It is expressed in the form:
 
 `'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (larger than) 
 or `'E1' >> 'Q1' |>| 'E2' >> 'Q2'` (smaller than)
 
-The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, and then filling the different elements with the relevant entities and qualities. 
-For example, to say that the length of the protibia is larger than the length of the protarsus (=the protibia is longer than the protarsus):
+The pattern can be generated automatically from the snippets by typing the **tmp** command and selecting it from the dropdown menu, then filling the different elements with the relevant entities and qualities. For example, to say that the length of the protibia is larger than the length of the protarsus (=the protibia is longer than the protarsus):
 
 `this > aism-protibia >> pato-length |>| pato-length << aism-protarsus < this;`
 
 
 ### 6. Relative measurements
 
-The relative measurement pattern allows to measure the quality of an entity using as measurement unit the quality of another unit. The pattern can be generated automatically as a YAML block from the snippets dropdown menu by typing **tmp**, and it is expressed in the form:
+The relative measurement pattern allows you to measure the quality of an entity using the quality of another entity as the measurement unit. The pattern can be generated automatically as a YAML block from the snippets dropdown menu by typing **tmp**, and it is expressed in the form:
 
 ```py
     relative_measurement:
@@ -257,7 +242,7 @@ The relative measurement pattern allows to measure the quality of an entity usin
 
 ### 7. Absolute measurements
 
-The absolute measurement pattern allows to provide a measurement value of a quality using standard measurement units (length, volume, mass, etc.). It is also generated automatically from the snippets dropdown menu by typing **tmp** and it is expressed in the form:
+The absolute measurement pattern allows you to provide a measurement value of a quality using standard measurement units (length, volume, mass, etc.). It is also generated automatically from the snippets dropdown menu by typing **tmp** and it is expressed in the form:
 
 ```py
     absolute_measurement:
@@ -288,41 +273,27 @@ For structures occurring in series, you may want to state their exact number. Th
 
 ### 9. Other useful statements
 
-Other statements that can be useful in species descriptions involve other object properties and qualities.
+Other statements that can be useful in species descriptions involve other object relationships and qualities.
 
-***Example 1***. To say that the head has a cuticular groove along its posterior margin, you may use the property `coincident_with`:
+***Example 1***. To say that the head has a cuticular groove along its posterior margin, you may use the relationship `coincident_with`:
 
 `this > aism-insect_head:id-56sh72 > aism-cuticular_groove .ro-coincident_with bspo-posterior_margin < aism-insect_head:id-56sh72;`
 
 -------------
 
-***Example 2***. To say that a cuticular_tubercle is placed medially (=closer to the sagittal plane) with respect to the eye, you will use the `medial_to` (make sure to use the object property `aism-medial_to` and not the quality `pato-medial_to`!):
+***Example 2***. To say that a cuticular_tubercle is placed medially (=closer to the sagittal plane) with respect to the eye, you will use the `medial_to` (make sure to use the object relationship `aism-medial_to` and not the quality `pato-medial_to`!):
 
 `this > aism-insect_head:id-2094sx > aism-cuticular_tubercle .aism-medial_to aism-eye_cuticle < aism-insect_head:id-2094sx;`
 
 -------------
 
-***Example 3***. Other statement may require the combined use of qualities and object properties. For example, if you want to say that the protibial spur is fused with the protibia, you will need to use the relational quality `fused_with` and the property `towards`:
+***Example 3***. Other statements may require the combined use of qualities and object relationships. For example, if you want to say that the protibial spur is fused with the protibia, you will need to use the relational quality `fused_with` and the relationship `towards`:
 
 `this > aism-protibia:id-296644 > aism-cuticular_spur pato-fused_with:id-748ca8 .ro-towards aism-protibia:id-296644;`
 
-You may then want to specify the degree of fusion of the spur to the tibia (for example, strongly fused). In this case, the quality `fused_to` is further specified as `increased_magnitude` through the property `has_modifier`:
+You may then want to specify the degree of fusion of the spur to the tibia (for example, strongly fused). In this case, the quality `fused_to` is further specified as `increased_magnitude` through the relationship `has_modifier`:
 
 `pato-fused_with:id-748ca8 .ro-has_modifier pato-increased_magnitude;`
-
-
-## Post-composition
-[
-    I suggest place it at  the beginning when talking about entities but before qualitites.
-]
-
-Descriptions should try to maximize the use of general insect anatomical terms and combine (post-compose) them in the descriptions to characterize specific structures. For example, even if the term `aism-protibial_spur` is present in AISM ontology, the preferred statement is:
-
-`this > aism-protibia > aism-cuticular_spur;`
-
-Similarly, `aism-abdomen_with_7_sternites` should instead be rendered as
-
-`this > aism-abdominal_sternite .has_element_count 7;`
 
 ## Body regions and margins
 
@@ -349,11 +320,7 @@ In taxonomic descriptions, it is often needed to describe traits referring to th
 
 ## Numbering of serial structures
 
-[
-    Mention also one medial teeth
-]
-
-Some structures with the same developmental origin are often repeated in series along body axes, for example some cuticular spines on the dorsal margin of a leg, some hairs along the midline of the prothorax, or some teeth on the anterior margin of the head.
+Some structures with the same developmental origin are often repeated in series along body axes, for example some cuticular spines on the dorsal margin of a leg, some hairs along the midline of the prothorax, or some teeth on the anterior or medial margin of the head.
 
 If we are not interested in referring to some specific element of the series, `uberon-anatomical_collection` can be used (see below). However, when we want to further specify some characteristics of single serial elements, we need to refer to their relative position within the series using the `aism-serial_position_id_X` **quality**. 
 
