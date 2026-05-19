@@ -80,6 +80,24 @@ aism-insect_head:id-1954fa .bfo-has_part aism-antenna;
 
 After tagging a structure, you do not need to state again that the structure belongs to `this` in the following statements about it, as its existence was already declared once.
 
+-------------------
+
+Moreover, if multiple entities or qualities have an identical relationship with an entity, parentheses can be used to write a single statements instead of multiple ones:
+
+```py
+# Head red, microreticulate, flattened
+this > aism-insect_head >> (pato-red, aism-microreticulate, pato-flattened);
+```
+
+instead of 
+
+```py
+# Head red, microreticulate, flattened
+this > aism-insect_head:id-cd39ea >> pato-red;
+  aism-insect_head:id-cd39ea >> aism-microreticulate;
+  aism-insect_head:id-cd39ea >> pato-flattened;
+```
+
 
 ## Making Entities
 
@@ -434,6 +452,8 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_4;
 ```
 
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true" alt="Protibia" width="350" />
+
 --------------
 
 If the series of structures is present in two specular copies on the left and right body sides, it is not necessary to state the presence of both left and right copies. The structure must simply be qualified as `pato-bilaterally_paired`:
@@ -445,6 +465,9 @@ If the series of structures is present in two specular copies on the left and ri
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
+
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true" alt="Head Scarabaeus" width="350" />
+
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if, on each side, tooth 1 is medial to tooth 2: 
 
 ```py

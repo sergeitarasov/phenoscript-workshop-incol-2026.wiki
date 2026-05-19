@@ -18,6 +18,8 @@ paginate: true
 
 </center>
 
+---
+
 # Core Concepts: Three Ontology Objects
 
 **Entity**: Something that can be referred to as a distinct thing
@@ -39,21 +41,47 @@ Phenoscript uses **Entity-Quality (EQ) syntax** as the foundation, enabling prec
 
 **Main Strategy:** Identify the anatomical structure → assign the appropriate quality
 
-Statements are **triplets** connecting entities through relationships:
-
 **Simple composition:**
 ```py
 this > aism-protibia;
 ```
 
-**With quality:**
+```mermaid
+graph LR
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    linkStyle default stroke:#0077be
+```
+
+---
+
+# Building Statements: With Quality
+
+**Composition with quality:**
 ```py
 this > aism-protibia >> pato-present;
 ```
 
-**Complete EQ:**
+```mermaid
+graph LR
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    B -- .ro-has_characteristic --> C["pato-present"]
+    linkStyle default stroke:#0077be
+```
+
+---
+
+# Building Statements: Complete EQ
+
+**Complete EQ statement:**
 ```py
 this > aism-protibia >> pato-red;
+```
+
+```mermaid
+graph LR
+    A["this"] -- .bfo-has_part --> B["aism-protibia"]
+    B -- .ro-has_characteristic --> C["pato-red"]
+    linkStyle default stroke:#0077be
 ```
 
 ---
@@ -92,7 +120,7 @@ After first declaration, don't repeat "part of this" — it's already encoded!
 
 Positional terms must refer to **main insect body axes**, not relative axes.
 
-![Position](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg)
+![Position w:300](https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg)
 
 **Example:** In Coleoptera, protibial teeth may appear "lateral" traditionally but are actually **dorsal** on the protibia.
 
@@ -346,10 +374,14 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_
 this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_position_id_2;
 ```
 
+![Protibia w:250](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true)
+
 **For bilateral pairs:**
 ```py
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_1, pato-bilaterally_paired);
 ```
+
+![Head Scarabaeus w:250](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true)
 
 ---
 
@@ -375,11 +407,3 @@ Phenoscript suits most phenotypic descriptions. However, very complex structures
 **Recommendation:** Use complementary photographs for complex morphological traits.
 
 Phenoscript is under active development — easier solutions coming soon!
-
----
-
-# Thank You!
-
-**Questions?**
-
-[Tarasov Lab](https://www.tarasovlab.com/)
