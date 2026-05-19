@@ -14,8 +14,8 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 - 09:00–09:20 **[Introduction to the Workshop](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Intro-to-workshop.pdf)** *(Sergei)*
     - Breakout rooms: introduce yourself
-    - Q&A
-- 09:20–10:20 **Lecture: Introduction to Insect Ontologies** *(Jennifer)*
+    - Q&A 
+- 09:20–10:20 **[Lecture: Introduction to Insect Ontologies](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/IntroOntologies.pdf)** *(Jennifer)*
 - 10:20–10:30 **Break**
 - 10:30–11:00 **[Lecture: Intro to Phenoscript](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Introduction-to-Phenoscript.pdf)** *(Sergei)*
     - [Phenoscript Installation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/install)
