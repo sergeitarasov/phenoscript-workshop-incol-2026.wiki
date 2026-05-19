@@ -12,7 +12,7 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 ### Day 1 — Tuesday, May 19
 
-- 09:00–09:20 **Introduction to the Workshop** *(Sergei)*
+- 09:00–09:20 **[Introduction to the Workshop](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Intro-to-workshop.pdf)** *(Sergei)*
     - Breakout rooms: introduce yourself
     - Q&A
 - 09:20–10:20 **Lecture: Introduction to Insect Ontologies** *(Jennifer)*
