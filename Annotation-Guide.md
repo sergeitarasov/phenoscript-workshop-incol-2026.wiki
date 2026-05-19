@@ -87,7 +87,7 @@ Positional terms must consistently refer to the main insect body axes and not th
 
 <img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_1.jpg" alt="Position 1" width="700" />
 
-In some cases, the positional conventions adopted in the anatomy ontologies (and therefore in Phenoscript) may be counterintuitive for taxonomists used to traditional taxon-specific terms. For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera -- *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below). However, in order to guarantee a consistent description of morphology across different insect families and orders the anatomically consistent positional conventions used in the ontologies must be utilized.
+In some cases, the positional conventions adopted in the anatomy ontologies (and therefore in Phenoscript) may be counterintuitive for taxonomists used to traditional taxon-specific terms. For example, in some Coleoptera, legs are variously rotated around their proximo-distal axis, which led traditional family-specific terminology not to reflect the true correspondence between leg regions across all Coleoptera, *e.g.*, calling "lateral" the protibial teeth of some scarabeoid beetles which are in fact on the dorsal region of the protibia (see image below). However, in order to guarantee a consistent description of morphology across different insect families and orders the anatomically consistent positional conventions used in the ontologies must be utilized.
 
 <img src="https://raw.githubusercontent.com/sergeitarasov/phenoscript-workshop-incol-2026/main/images/position_2.jpg" alt="Position 2" width="700" />
 
@@ -329,7 +329,9 @@ this > aism-protarsus > aism-protarsomere .phs-has_element_count 5;
 
 ### 9. Comparison between different organisms
 
-You may want to compare traits of an organism with that of another organism. To do this, you need to use the `linksTraits = True` command within the `DATA` block and the `exclude` command in the `TRAITS block`. For example, to say that the protibia of species 1 is longer than protibia of species 2:
+You may want to compare traits of an organism with that of another organism. To do this, you must have the descriptions of the two organisms within the same file. you then need to use the `linksTraits = True` command within the `DATA` block and the `exclude` command in the `TRAITS block`. 
+
+For example, to say that the protibia of species 1 is longer than protibia of species 2:
 
 ```py
 # Species 1
