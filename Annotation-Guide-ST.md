@@ -167,7 +167,9 @@ For example, in some Coleoptera, legs are variously rotated around their proximo
 
 The property `has_part` (alias: **\>**) is used to state that an **entity** is part of another **entity**:
 
-`this > aism-insect_head;`
+```py
+this > aism-insect_head;
+```
 
 The reverse property is `part_of` (alias: **<**), which, however, should not be used unless strictly necessary to avoid a more difficultly intelligible rendering of the natural translation of the text.
 
