@@ -465,7 +465,6 @@ this > aism-insect_head > uberon-anatomical_collection .has_member aism-simple_s
 this > aism-insect_head > bspo-posterior_margin > uberon-anatomical_row .has_member aism-cuticular_seta;
 ```
 
-
 ## Numbering of serial structures
 
 Some structures with the same developmental origin are often present in series, for example cuticular spines, cuticular teeth or setae on some body margin.
@@ -519,6 +518,12 @@ this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> pato-unpair
 The chosen order of numbering (what element has `id_1` and so on) will depend on conventions used within each taxon, which should be adopted consistently among authors describing species within that group.
 
 ***Note.*** In Coleoptera, elytral striae are also repeated structures with the same developmental origin; however, specific numbered terms are present for them and shall be used instead of serial position ids (*e.g.*, `colao-elytral_stria_1`, `colao-elytral_interstria_2`).
+
+## Antennomeres
+
+Antennomeres comprise scapus, pedicellus and flagellomeres:
+
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/antenna.jpg?raw=true" alt="Antenna" width="500" />
 
 ## Useful shape qualities
 
