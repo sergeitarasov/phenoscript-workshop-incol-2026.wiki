@@ -15,6 +15,6 @@
 - [Insect anatomy (AISM + COLAO)](https://sergeitarasov.github.io/insectKG100/ontologies/aism-terms/table.html) 
 - [Ontology Lookup Service (OLS)](https://www.ebi.ac.uk/ols4/)
 
-**Annotation**
+**Trait Annotation**
 
-- [Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
+- [Phenoscript Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)

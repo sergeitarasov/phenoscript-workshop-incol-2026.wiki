@@ -29,6 +29,7 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 
 - 09:00–09:20 **Recap, breakout rooms, Q&A** *(Giulio)*
 - 09:20–10:00 **Lecture: Advanced Phenoscript** *(Giulio)*
+    - [Phenoscript Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
 - 10:00–10:10 **Break**
 - 10:10–11:00 **Describing Your Species — Exercises** *(Giulio, Sergei)*
 - 11:00–11:10 **Break**
