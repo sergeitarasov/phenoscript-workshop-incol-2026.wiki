@@ -50,11 +50,7 @@ This approach builds upon previous standardized frameworks, such as those docume
 this > aism-protibia;
 ```
 
-```mermaid
-graph LR
-    A["this"] -- .bfo-has_part --> B["aism-protibia"]
-    linkStyle default stroke:#0077be
-```
+![graph-1](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/graph-1.svg?raw=true)
 
 ---
 #
@@ -63,24 +59,14 @@ graph LR
 this > aism-protibia >> pato-present;
 ```
 
-```mermaid
-graph LR
-    A["this"] -- .bfo-has_part --> B["aism-protibia"]
-    B -- .ro-has_characteristic --> C["pato-present"]
-    linkStyle default stroke:#0077be
-```
+![graph-2](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/graph-2.svg?raw=true)
 
 **Complete EQ statement:**
 ```py
 this > aism-protibia >> pato-red;
 ```
 
-```mermaid
-graph LR
-    A["this"] -- .bfo-has_part --> B["aism-protibia"]
-    B -- .ro-has_characteristic --> C["pato-red"]
-    linkStyle default stroke:#0077be
-```
+![graph-3](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/graph-3.svg?raw=true)
 
 ---
 
