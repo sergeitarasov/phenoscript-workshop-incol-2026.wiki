@@ -466,7 +466,7 @@ this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-seria
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
 
-<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true" alt="Head Scarabaeus" width="500" />
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/teeth.jpg?raw=true" alt="Head Scarabaeus1" width="500" />
 
 The position of each tooth relative to the others, useful to describe the order in which the elements are set, can be further specified later. For example, if, on each side, tooth 1 is medial to tooth 2: 
 
@@ -484,6 +484,8 @@ In the case of a single medial tooth, the quality `unpaired` must be specified a
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> pato-unpaired;
 ```
 
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true" alt="Head Scarabaeus2" width="500" />
+
 The chosen order of numbering (what element has `id_1` and so on) will depend on conventions used within each taxon, which should be adopted consistently among authors describing species within that group.
 
 ***Note.*** In Coleoptera, elytral striae are also repeated structures with the same developmental origin; however, specific numbered terms are present for them and shall be used instead of serial position ids (*e.g.*, `colao-elytral_stria_1`, `colao-elytral_interstria_2`).
@@ -495,7 +497,7 @@ Useful qualities that may be recurrent in the description of shapes are:
 - `angular`: used to describe a convexly angular margin. The type of angle can be further specified in its derivatives such as `acutely_angular`, `obtusely_angular` and `right-angled`;
 - `notched`: used to describe a concavely angular margin. The type of notch can be further specified in its derivatives such as `acutely_notched`, `obtusely_notched`, `right-angled_notched` and `emarginate`.
 
-<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/angular.jpg?raw=true" alt="Head Scarabaeus2" width="500" />
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/angular.jpg?raw=true" alt="Head Scarabaeus3" width="500" />
 
 # Limitations
 
