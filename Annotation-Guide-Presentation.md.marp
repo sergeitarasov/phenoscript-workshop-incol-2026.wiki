@@ -17,8 +17,6 @@ mermaid: true
 
 ![tarasov-lab w:150](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/icons/tarasov-lab.png?raw=true)
 
-</center>
-
 ---
 
 # Introduction
@@ -399,17 +397,61 @@ this > aism-protarsus > aism-protarsomere .phs-has_element_count 5;
 
 ---
 
-# 9. Comparison between different organisms (OTUs)
+# 9. Comparison of traits between different OTUs
 
-Compare traits between species using `linksTraits = True`:
+This comparison is done with the `exclude` command and requires to have the descriptions of both organisms within the same file.
+
 
 ```py
-uberon-male_organism:id-1[linksTraits = True] .rdfs-label 'Species 1';
-uberon-male_organism:id-1 > aism-protibia >> pato-length:id-1L |>| pato-length:id-2L[exclude = True];
+OTU = { # OTU: Scarabaeus viettei
 
-uberon-male_organism:id-2[linksTraits = True] .rdfs-label 'Species 2';
-uberon-male_organism:id-2 > aism-protibia >> pato-length:id-2L |<| pato-length:id-1L[exclude = True];
+  DATA = {
+    #>>>YAML described_species
+      described_species:
+         .id: scarabaeus_viettei #OTU ID
+         .rdfs-label: 'Scarabaeus viettei'
+         .gbif_id: 'https://www.gbif.org/species/4997091'
+         .dwc-Catalog_Number:
+              - 'http://id.luomus.fi/GZ.15821'
+          .is_a:
+              - uberon-male_organism
+              - uberon-adult_organism
+              - dwc-Preserved_Specimen
+      #<<<YAML
+  }
+
+  TRAITS = {
+    
+    # Protibia shorter than in Scarabaeus sakalava
+    this > aism-protibia >> pato-length:id-111111 |<| pato-length:id-222222[exclude = TRUE];
+  }
+}
+
+OTU = { # OTU: Scarabaeus sakalava
+
+  DATA = { 
+    #>>>YAML described_species
+    described_species:
+        .id: scarabaeus_sakalava #OTU ID
+        .rdfs-label: 'Scarabaeus sakalava'
+        .gbif_id: 'http://zoobank.org/7AD8F87F-E7C1-4094-BD63-7662F167E9CB'
+        .dwc-Catalog_Number:
+            - 'http://id.luomus.fi/GZ.15827'
+        .is_a:
+            - uberon-male_organism
+            - uberon-adult_organism
+            - dwc-Preserved_Specimen
+    #<<<YAML
+  }
+
+  TRAITS = {
+    
+    # Protibia longer than in Scarabaeus viettei
+    this > aism-protibia >> pato-length:id-222222 |>| pato-length:id-111111[exclude = TRUE];
+  }
+}
 ```
+
 
 ---
 

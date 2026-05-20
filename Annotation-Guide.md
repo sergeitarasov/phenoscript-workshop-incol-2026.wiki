@@ -349,33 +349,63 @@ this > aism-protarsus > aism-protarsomere .phs-has_element_count 5;
 
 ### 9. Comparison between different organisms
 
-You may want to compare traits of an organism with that of another organism. To do this, you must have the descriptions of the two organisms within the same file. you then need to use the `linksTraits = True` command within the `DATA` block and the `exclude` command in the `TRAITS block`. 
+You may want to compare traits of an organism with that of another organism. To do this, you must have the descriptions of the two organisms within the same file and use the `exclude` command. 
 
-For example, to say that the protibia of species 1 is longer than protibia of species 2:
+For example, to say that the protibia of *Scarabaeus viettei* is shorter than protibia of *Scarabaeus sakalava*:
 
 ```py
-# Species 1
-OTU = {
+OTU = { # Scarabaeus viettei
+
   DATA = {
-    uberon-male_organism:id-1[linksTraits = True] .rdfs-label 'Helictopleurus sicardi';
+    #>>>YAML described_species
+      described_species:
+         .id: scarabaeus_viettei #OTU ID
+         .rdfs-label: 'Scarabaeus viettei'
+         .gbif_id: 'https://www.gbif.org/species/4997091'
+         .dwc-Catalog_Number:
+              - 'http://id.luomus.fi/GZ.15821'
+          .is_a:
+              - uberon-male_organism
+              - uberon-adult_organism
+              - dwc-Preserved_Specimen
+      #<<<YAML
   }
 
   TRAITS = {
-    uberon-male_organism:id-1 > aism-protibia >> pato-length:id-1L |>| pato-length:id-2L[exclude = True]; 
+    
+    # Protibia shorter than in Scarabaeus sakalava
+    this > aism-protibia >> pato-length:id-111111 |<| pato-length:id-222222[exclude = TRUE];
   }
 }
 
-# Species 2
-OTU = {
-  DATA = {
-    uberon-male_organism:id-2[linksTraits = True] .rdfs-label 'Helictopleurus quadripunctatus';
+OTU = { # Scarabaeus sakalava
+
+  DATA = { 
+    #>>>YAML described_species
+    described_species:
+        .id: scarabaeus_sakalava #OTU ID
+        .rdfs-label: 'Scarabaeus sakalava'
+        .gbif_id: 'http://zoobank.org/7AD8F87F-E7C1-4094-BD63-7662F167E9CB'
+        .dwc-Catalog_Number:
+            - 'http://id.luomus.fi/GZ.15827'
+        .is_a:
+            - uberon-male_organism
+            - uberon-adult_organism
+            - dwc-Preserved_Specimen
+    #<<<YAML
   }
 
   TRAITS = {
-    uberon-male_organism:id-2 > aism-protibia >> pato-length:id-2L |<| pato-length:id-1L[exclude = True];
+    
+    # Protibia longer than in Scarabaeus viettei
+    this > aism-protibia >> pato-length:id-222222 |>| pato-length:id-111111[exclude = TRUE];
   }
 }
 ```
+
+You can refer to the OTU (=`male_organism`) within another OTU's description by using the OTU `.id` found in the data block (*e.g.*, `scarabaeus_viettei`, `scarabaeus_sakalava`). 
+
+
 
 ### 10. Other useful statements
 
