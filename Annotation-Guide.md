@@ -438,9 +438,9 @@ this > aism-insect_head > bspo-posterior_margin > uberon-anatomical_row .has_mem
 
 ## Numbering of serial structures
 
-Some structures with the same developmental origin are often repeated in series along body axes, for example some cuticular spines on the dorsal margin of a leg, some hairs along the midline of the prothorax, or some teeth on the anterior or medial margin of the head.
+Some structures with the same developmental origin are often present in series, for example cuticular spines, cuticular teeth or setae on some body margin.
 
-If we are not interested in referring to some specific element of the series, `has_element_count` or `uberon-anatomical_collection` can be used (see above). However, when we want to further specify some characteristics of single serial elements, we need to refer to their relative position within the series using the `aism-serial_position_id_X` **quality**. 
+If you are not interested in describing specifically single elements within the series, `has_element_count` or `uberon-anatomical_collection` will suffice (see above). However, if you want to further specify some characteristics of single serial elements, you need to refer to their relative position within the series using the `aism-serial_position_id_X` **quality**. 
 
 ***Example 1***:
 
@@ -495,6 +495,7 @@ Useful qualities that may be recurrent in the description of shapes are:
 - `angular`: used to describe a convexly angular margin. The type of angle can be further specified in its derivatives such as `acutely_angular`, `obtusely_angular` and `right-angled`;
 - `notched`: used to describe a concavely angular margin. The type of notch can be further specified in its derivatives such as `acutely_notched`, `obtusely_notched`, `right-angled_notched` and `emarginate`.
 
+<img src="https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/angular.jpg?raw=true" alt="Head Scarabaeus2" width="500" />
 
 # Limitations
 

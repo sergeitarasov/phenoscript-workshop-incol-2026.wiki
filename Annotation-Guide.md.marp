@@ -498,7 +498,8 @@ this > aism-insect_head > bspo-posterior_margin > uberon-anatomical_row .has_mem
 
 # Numbering serial structures
 
-Individual structures within series can be referenced using `aism-serial_position_id_X`:
+If you are not interested in describing each element within a series, `has_element_count` or `uberon-anatomical_collection` are enough.
+If you want to describe single serial elements, you need to refer to their relative position within the series using the `aism-serial_position_id_X` quality. 
 
 ```py
 # Dorsal margin of protibia with 4 cuticular teeth
@@ -510,45 +511,71 @@ this > aism-protibia > bspo-dorsal_margin > aism-cuticular_tooth >> aism-serial_
 
 ---
 
-![Protibia w:500](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true)
+![Protibia w:600](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/protibia.jpg?raw=true)
 
 ---
 
 # Numbering serial structures: bilateral pairs
 
-**For bilateral pairs** on the anterior clypeal margin:
+For **bilaterally paired** structures, you don't need to specify the existence of both a left and right element. 
+Use `bilaterally_paired` instead:
 
 ```py
-# Anterior clypeal margin with four teeth (two bilateral pairs)
+# Anterior clypeal margin with four teeth
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_1, pato-bilaterally_paired);
 this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> (aism-serial_position_id_2, pato-bilaterally_paired);
 ```
 
-![Head Scarabaeus w:500](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true)
-
-The position of each tooth relative to others can be further specified later, e.g., if tooth 1 is medial to tooth 2.
+![Head Scarabaeus1 w:400](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/teeth.jpg?raw=true)
 
 ---
 
-# Shape Qualities
+The position of each element relative to others can be further specified later, *e.g.*, if tooth 1 is medial to tooth 2:
 
-- **`angular`**: convexly angular margins; derivatives: `acutely_angular`, `obtusely_angular`, `right-angled`
-- **`notched`**: concavely angular margins; derivatives: `acutely_notched`, `obtusely_notched`, `emarginate`
+```py
+# Anterior clypeal margin with 4 teeth, teeth 1 medial to teeth 2
+this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-9e09d9 >> (aism-serial_position_id_1, pato-bilaterally_paired);
+this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth:id-1f5b66 >> (aism-serial_position_id_2, pato-bilaterally_paired);
+aism-cuticular_tooth:id-9e09d9 .aism-medial_to aism-cuticular_tooth:id-1f5b66;
+```
+
+![Head Scarabaeus2 w:400](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/teeth.jpg?raw=true)
+
+
+***Note.*** For elytral striae in Coleoptera, use `colao-elytral_stria_1`, `colao-elytral_stria_2`, etc.
 
 ---
 
-# Useful Notes
+In the case of a single medial tooth, the quality `unpaired` must be specified and you do not need to number it:
 
-- **Elytral striae in Coleoptera** use specific numbered terms instead of serial IDs (*e.g.*, `colao-elytral_stria_1`)
-- Always consider consistency with taxon-specific conventions
-- Snippets are your friend — use **tmp** for complex patterns!
+```py
+# Anterior clypeal margin with a single tooth
+this > aism-clypeus > bspo-anterior_margin > aism-cuticular_tooth >> pato-unpaired;
+```
+
+![Head Scarabaeus3 w:400](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/head_Scarabaeus.jpg?raw=true)
+
+
+---
+
+# Some useful shape qualities
+
+- **`angular`**: convexly angular margins; 
+  derivatives: `acutely_angular`, `obtusely_angular`, `right-angled`
+
+- **`notched`**: concavely angular margins; 
+  derivatives: `acutely_notched`, `obtusely_notched`, `emarginate`
+
+![Head Scarabaeus4 w:400](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/images/angular.jpg?raw=true)
+
 
 ---
 
 # Limitations
 
-Phenoscript suits most phenotypic descriptions. However, very complex structures (intricate color patterns, genital traits) are difficult to capture in natural language.
+Phenoscript suits most phenotypic descriptions. However, very complex structures (intricate color patterns, genital traits) are difficult to capture adn may lead to intricate, poorly understandable statements.
 
-**Recommendation:** Use complementary photographs for complex morphological traits.
+In those cases, providing photographs instead of a textual description may be the best solution.
 
-Phenoscript is under active development — easier solutions coming soon!
+
+Phenoscript in under active development - suggestions of additional patterns for (complex) traits are welcome!
