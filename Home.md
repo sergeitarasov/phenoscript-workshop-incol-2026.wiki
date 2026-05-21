@@ -39,7 +39,7 @@ Use the sidebar to navigate to lecture materials and exercises. See the [main re
 ### Day 3 — Thursday, May 21
 
 - 09:00–9:15 **Recap, breakout rooms, Q&A** *(Giulio, Sergei, Jennifer)*
-- 09:15–10:00 **Lecture: Querying Descriptions & Repository** *(Sergei)*
+- 09:15–10:00 **[Lecture: Querying Descriptions & Repository](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Annotation-Guide/Phenoscript-workflow.pdf)** *(Sergei)*
     - [Phenoscript Workflow Tutorial](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/phenoscript-workflow)
 - 10:00–10:10 **Break**
 - 10:10–11:00 **Finalizing Descriptions & Querying** *(Giulio, Sergei)*
