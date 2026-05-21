@@ -136,9 +136,11 @@ Once your descriptions are consistent (SHACL conforms + reasoner success), click
 
 The program will verify that both the SHACL check and the reasoner passed, then create a single `.zip` file in the `submit/` directory containing all your `.yphs` files and `phs-config.yaml`.
 
-> ⚠️ Note: submitted data will be **publicly accessible**.
 
 ### How to Submit
+
+
+> ⚠️ Note: submitted data will be **publicly accessible**.
 
 1. Name your zip file using the convention: `<FamilyName>_<SurnameInitial>.zip`
    - Example: `Scarabaeinae_SmithA.zip`
