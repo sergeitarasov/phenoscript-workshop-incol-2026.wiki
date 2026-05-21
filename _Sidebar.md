@@ -19,7 +19,8 @@
 
 - [Phenoscript Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
 
-
+**General  Workflow**
+- [Phenoscript Workflow Tutorial](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/phenoscript-workflow)
 
 **Assistant**
 
