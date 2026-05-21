@@ -3,6 +3,7 @@
 **Main**
 - [Wiki Home](Home)
 - [Main Repo](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026)
+- [The Course KB Results](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/stats)
 
 **Using Phenoscript**
 
