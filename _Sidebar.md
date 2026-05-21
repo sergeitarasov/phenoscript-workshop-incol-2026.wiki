@@ -18,3 +18,9 @@
 **Trait Annotation**
 
 - [Phenoscript Annotation Guide](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/wiki/Annotation-Guide)
+
+
+
+**Assistant**
+
+- [phenoscript-gpt](https://chatgpt.com/g/g-69d8e94a33e88191ac4dc13189a27606-phenoscript-gpt)
