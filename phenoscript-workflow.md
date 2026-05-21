@@ -2,15 +2,15 @@
 
 The Phenoscript workflow consists of three main steps, all accessible from the **Phenoscript sidebar** in VS Code:
 
-1. [Convert to OWL + Text](#step-1--convert-to-owl--text)
+1. [Convert to OWL + Text](#step-1--convert-to-owl--text) (We have already overviwed it)
 2. [Build Knowledge Base](#step-2--build-knowledge-base)
-3. [Submit](#step-3--submit-experimental)
+3. [Submit](#step-3--submit-experimental) (Experimental)
 
 After building the knowledge base, you can also [query your descriptions](#querying-descriptions) using Sparklis — a natural-language SPARQL interface.
 
 ---
 
-## Step 1 — Convert to OWL + Text
+## RECAP: Step 1 — Convert to OWL + Text
 
 Click **Convert to OWL + Text** in the Phenoscript sidebar.
 
@@ -28,19 +28,19 @@ This step converts your `.yphs` files into OWL and generates human-readable outp
 
 ## Step 2 — Build Knowledge Base
 
-Once your `.yphs` files are converted to OWL, the next step is to verify the consistency of all descriptions and make them fully queryable. This requires merging your descriptions with all the background ontologies and running a reasoner.
+Once your `.yphs` files are converted to OWL, the next step is to verify the consistency of all descriptions and make them fully queryable. This requires merging your descriptions with all the background ontologies and running a reasoner. Phenoscript plugin does it automtically throught the two steps below.
 
 ### 2a — Get / Update Ontologies
 
-Click **Get / Update Ontologies** in the sidebar.
+Click **"Get/Update Ontologies"** in the sidebar.
 
 This downloads all ontologies specified in `phs-config.yaml`, places them in the `source_ontologies/` folder, and merges them into a single `tbox.owl` file. You only need to do this **once per project**, unless the ontologies are updated with new terms during the course of your work.
 
-### 2b — Materialize (ABox → KB)
+### 2b — Make (OWL → KB)
 
-Click **Materialize (ABox → KB)** in the sidebar.
+Click **Make (OWL → KB)** in the sidebar.
 
-This takes all translated OWL species descriptions from `output/owl_init/`, merges them with `tbox.owl`, and runs the **Whelk reasoner**. If all descriptions are consistent, the terminal will print:
+This takes all translated OWL species descriptions from `output/owl_init/`, merges them with `tbox.owl`, and runs the **[Whelk reasoner](https://github.com/INCATools/whelk)**. If all descriptions are consistent, the terminal will print:
 
 ```
 Success: your dataset is consistent
@@ -100,11 +100,11 @@ Select a block of statements and comment it out using:
 - **macOS:** `Cmd + /`
 - **Windows/Linux:** `Ctrl + /`
 
-Then save the file, click **Convert to OWL + Text**, and then **Materialize** again. Repeat until you identify the block containing the error.
+Then save the file, click **Convert to OWL + Text**, and then **Make (OWL → KB)** again. Repeat until you identify the block containing the error.
 
 **Option 2 — Use PhenoScript-GPT**
 
-Paste the problematic code into [PhenoScript-GPT](https://chatgpt.com/g/phenoscript-gpt) and ask it to find the error. The GPT is trained on Phenoscript syntax and annotation rules and can often identify the issue quickly.
+Paste the problematic description into [PhenoScript-GPT](https://chatgpt.com/g/phenoscript-gpt) and ask it to find the error. The GPT is trained on Phenoscript syntax and annotation rules and can often identify the issue quickly.
 
 ---
 
@@ -114,15 +114,15 @@ Once the knowledge base is built, you can query it using **Sparklis** — a tool
 
 To open Sparklis, right-click the knowledge base file `output/kb/<projectname>-kb.ttl` and select **Phenoscript: Browse with Sparklis**. This will open Sparklis in your default web browser.
 
-The example below (using the provided Scarabaeus example) shows a query that retrieves all coloured body parts and the species they belong to:
+The example below (using the given Scarabaeus example) shows a query that retrieves all coloured body parts and the species they belong to:
 
 **Sparklis interface:**
 
-![Sparklis](../phenoscript-workshop-incol-2026/presentations/Phenoscript-workflow/img/sparklis.png)
+![Sparklis](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Phenoscript-workflow/img/sparklis.png)
 
 **Example query result:**
 
-![Sparklis query](../phenoscript-workshop-incol-2026/presentations/Phenoscript-workflow/img/sparlis-query.png)
+![Sparklis query](https://github.com/sergeitarasov/phenoscript-workshop-incol-2026/blob/main/presentations/Phenoscript-workflow/img/sparlis-query.png)
 
 **Useful links:**
 - [Sparklis example queries](https://www.irisa.fr/LIS/ferre/sparklis/examples.html)
