@@ -237,20 +237,21 @@ aism-cuticular_seta <- aism-protibia < this;
 
 ### 4. Presence and absence
 
-The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the qualities `present` or `absent`. For example:
+The `has_part` property implies that the object entity is present. However, the presence or absence of a structure can also be stated explicitly by using the quality `present`. For example:
 
 ```py
 # Antenna present
 this > aism-antenna >> pato-present;
 ```
-Or
+Note, it is incorrect to use `pato-absent` for expressing the absence of a structure as shown below.
 
 ```py
+# Incorrect!!!
 # Antenna absent
 this > aism-antenna >> pato-absent;
 ```
 
-We may also state the absence of a structure by saying that an entity does **not have part** another entity, which can be done by negating `has_part`. The same is possible for `encircles`.
+Instead, the absence of a structure should expressed  by saying that an entity does **not have part** another entity, which can be done by negating `has_part`. The same is possible for `encircles`.
 
 ```py
 # Antenna absent
