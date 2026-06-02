@@ -243,7 +243,7 @@ The `has_part` property implies that the object entity is present. However, the 
 # Antenna present
 this > aism-antenna >> pato-present;
 ```
-Note, it is incorrect to use `pato-absent` for expressing the absence of a structure as shown below.
+**Note, it is incorrect** to use `pato-absent` for expressing the absence of a structure as shown below.
 
 ```py
 # Incorrect!!!
